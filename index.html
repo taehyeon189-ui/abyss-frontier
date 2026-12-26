@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ABYSS FRONTIER</title>
-<meta name="claude:search" content="노란 잠수정을 몰고 심해로 내려가 생물을 촬영하고 유물을 모아 연구기지로 돌아오는 가로 화면 픽셀 아트 탐사 게임. 산소와 전력을 관리하고 잠수정을 3호까지 강화한다. 생물 10종 도감, 손전등 조명, 소나가 있다.">
+<meta name="claude:search" content="노란 잠수정을 몰고 심해로 내려가 작살로 생물을 사냥하고 유물을 모아 연구기지로 돌아오는 가로 화면 픽셀 아트 탐사 게임. 반격하는 생물을 피하며 산소와 전력을 관리하고 잠수정을 3호까지 강화한다. 생물 10종 도감, 손전등 조명, 소나가 있다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <style>
 @font-face{font-family:G;src:url(Galmuri11.woff2);font-display:swap}
@@ -57,12 +57,12 @@ button:focus-visible{outline:2px solid #fff}
   <div id="bars"><i class="ic" role="img" aria-label="산소" style="background-image:var(--i-oxy)"></i><i class="g" style="--c:#2fa9b8;--a:#a5f4e6"><b id="o2"></b></i><i class="ic" role="img" aria-label="전력" style="background-image:var(--i-pow)"></i><i class="g" style="--c:#e09a20;--a:#ffe59a"><b id="pw"></b></i><i class="ic" role="img" aria-label="선체" style="background-image:var(--i-hull)"></i><i class="g" style="--c:#d9543c;--a:#ffb39c"><b id="hp"></b></i></div>
   <div id="dg"><u></u><div id="dgl"></div><div id="dgm"></div></div>
   <div id="dep" class="pl"><span id="dm">0m</span><small id="dz"></small></div>
-  <div id="cnt" class="pl"><i class="ic" role="img" aria-label="적재" style="background-image:var(--i-bag)"></i><span id="bn"></span><i class="ic" role="img" aria-label="사진" style="background-image:var(--i-cam)"></i><span id="pn"></span></div>
+  <div id="cnt" class="pl"><i class="ic" role="img" aria-label="적재" style="background-image:var(--i-bag)"></i><span id="bn"></span><i class="ic" role="img" aria-label="사냥" style="background-image:var(--i-gun)"></i><span id="pn"></span></div>
   <button id="pause" aria-label="일시정지"><i class="ic" style="background-image:var(--i-pause)"></i></button>
   <div id="msg" role="status"></div>
   <div id="card" hidden></div>
   <div id="stick" hidden><i></i></div>
-  <div id="act"><button id="boost"><i class="ic" style="background-image:var(--i-boost)"></i>가속</button><button id="lamp"><i class="ic" style="background-image:var(--i-lamp)"></i>조명</button><button id="sonar"><i class="ic" style="background-image:var(--i-sonar)"></i>소나</button><button id="grab"><i class="ic" style="background-image:var(--i-claw)"></i>채집</button><button id="shot"><i class="ic" style="background-image:var(--i-cam)"></i>촬영</button></div>
+  <div id="act"><button id="boost"><i class="ic" style="background-image:var(--i-boost)"></i>가속</button><button id="lamp"><i class="ic" style="background-image:var(--i-lamp)"></i>조명</button><button id="sonar"><i class="ic" style="background-image:var(--i-sonar)"></i>소나</button><button id="grab"><i class="ic" style="background-image:var(--i-claw)"></i>채집</button><button id="shot"><i class="ic" style="background-image:var(--i-gun)"></i>작살</button></div>
   <button id="dock" hidden>기지로 복귀</button>
 </div>
 <div id="flash"></div>
@@ -82,7 +82,7 @@ button:focus-visible{outline:2px solid #fff}
 #res{font-size:12px;color:var(--l);background:#0f3247;padding:4px 9px 5px;margin-bottom:6px;box-shadow:inset 4px 0 0 var(--y)}#res:empty{display:none}
 #list{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
 #ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.up{border:8px solid;border-image:var(--slot) 5 fill/10px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:6px;align-items:center;font-size:13px;line-height:1.25}.up .ic{grid-row:1/4}.up b{grid-column:2}.up .pip{grid-column:2;display:flex;gap:3px;margin:2px 0}.up s{width:12px;height:6px;background:#050c15;box-shadow:inset 0 0 0 1px #39424d}.up s.f{background:var(--y);box-shadow:inset 0 -2px 0 #c98417}.up small{grid-column:2;font-size:11px;color:var(--m);white-space:nowrap}.up button{grid-column:3;grid-row:1/4;min-width:56px;padding:0 4px 5px;font-size:13px;min-height:44px}
+.up{min-height:0;border:8px solid;border-image:var(--slot) 5 fill/10px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:6px;align-items:center;font-size:13px;line-height:1.25}.up .ic{grid-row:1/4}.up b{grid-column:2}.up .pip{grid-column:2;display:flex;gap:3px;margin:2px 0}.up s{width:12px;height:6px;background:#050c15;box-shadow:inset 0 0 0 1px #39424d}.up s.f{background:var(--y);box-shadow:inset 0 -2px 0 #c98417}.up small{grid-column:2;font-size:11px;color:var(--m);white-space:nowrap}.up button{grid-column:3;grid-row:1/4;min-width:56px;padding:0 4px 5px;font-size:13px;min-height:44px}
 #dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.dx{border:6px solid;border-image:var(--slot) 5 fill/9px;text-align:center;font-size:11px;line-height:1.35}.dx canvas{width:100%;height:48px;object-fit:cover;image-rendering:pixelated;display:block;margin-bottom:3px}.dx em{font-style:normal;color:var(--y);display:block}
 #pz,#end{background:#06121fc0;display:grid;place-items:center}.box{display:grid;gap:8px;justify-items:center;text-align:center;border-image-source:var(--plateY)!important;padding:6px 14px;max-width:480px}.box button{min-width:230px}.box b,.box h2{font-size:18px;color:var(--y)}
 @media (max-height:340px){.x{display:none}}
@@ -91,7 +91,7 @@ button:focus-visible{outline:2px solid #fff}
 <section id="title" class="pan"><h1>ABYSS<br>FRONTIER</h1><p>바다 밑 600m에서 정체불명의 신호가 잡혔다.</p><div id="load"><i></i></div><button id="go" hidden>탐사 시작</button></section>
 <section id="base" class="pan" hidden><div id="bl"><div id="ship" class="pl"><span id="sn"></span><span id="info"></span><span id="nx"></span><div id="ng"><i id="nb"></i></div></div><button id="dive">잠수하기</button></div>
 <div id="br" class="pl"><div id="tabs"><button id="t1">강화</button><button id="t2">도감</button><div id="money"><i class="ic" style="background-image:var(--i-coin)"></i><span id="cash"></span></div></div><div id="res"></div><div id="list"><div id="ups"></div><div id="dex"></div></div></div></section>
-<section id="pz" class="pan" hidden><div class="pl box"><b>일시정지</b><button id="cont">계속하기</button><button id="snd" class="s"></button><button id="calm" class="s"></button><button id="quit" class="s">구조 요청 (발견물 절반 잃음)</button></div></section>
+<section id="pz" class="pan" hidden><div class="pl box"><b>일시정지</b><button id="cont">계속하기</button><button id="snd" class="s"></button><button id="calm" class="s"></button><button id="quit" class="s">구조 요청 (보수 절반 잃음)</button></div></section>
 <section id="end" class="pan" hidden><div class="pl box"><h2>신호의 근원을 찾았다</h2><p id="endt"></p><button id="endb">기지로 돌아가기</button></div></section>
 </div>
 <script src="art.js"></script>

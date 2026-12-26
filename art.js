@@ -82,6 +82,8 @@ function loots(){
   { const s=new Spr(20,20),r=ramp('#2c2350','#5a49a0','#9f8bea','#e2d8ff'),g=hex('#aefce8');s.ell(10,10,8,8,r);s.ell(10,10,4.6,4.6,ramp('#0c1f33','#123a50'));s.ell(10,10,2.4,2.4,[g,WHT]);for(let a=0;a<6.2;a+=1.047)s.ell(10+Math.cos(a)*8,10+Math.sin(a)*8,1.6,1.6,r);L.signal=s.out(OUT).cv() }
   return L;
 }
+// 사냥 보수로 떠오르는 고깃덩이. 등급마다 색이 다르다
+function meats(){return[['#7a2f2a','#c4574a','#f0957c','#ffd9c0'],['#5a2a63','#9b4b9a','#dd8fd0','#ffe0f6'],['#8a5a12','#e0a52c','#ffdf7a','#fffbe0']].map(c=>{const s=new Spr(17,14),r=ramp(...c),w=ramp('#a8a08c','#e9e2cc','#ffffff');s.line(11,8,14,11,w[2],2);s.ell(14.5,10.4,1.4,1.4,w);s.ell(13,12,1.4,1.3,w);s.ell(7,6,5.6,4.6,r);return s.out(OUT).cv()})}
 // 침몰선과 유적
 function wreck(){const s=new Spr(270,130),w=ramp('#1d1a1f','#33282a','#523b32','#755239','#9a7048','#bd9560');
   const T=x=>70-((x-120)/150)**2*22+(x>205?-(x-205)*.35:0),B=x=>122-Math.max(0,(x-190))*.55-Math.max(0,30-x)*.9;
@@ -126,6 +128,7 @@ function knob(n,ring,face){const s=new Spr(n,n),c=(n-1)/2;for(let y=0;y<n;y++)fo
 const IP={'.':null,k:'#0b1626',w:'#f4f8ef',g:'#9fb0b8',d:'#4c5a68',y:'#ffc84a',o:'#d98a1c',t:'#5fe0d6',b:'#2b93b5',r:'#ff8064',p:'#b98cf0'};
 const IC={
 cam:['................','................','.....wwww.......','....wggggw......','.wwwwwwwwwwwwww.','.wggggggggggyyw.','.wgggkkkkgggyyw.','.wggkttttkggggw.','.wgkttwwttkgggw.','.wgkttwtttkgggw.','.wgkttttttkgggw.','.wggkttttkggggw.','.wgggkkkkgggggw.','.wwwwwwwwwwwwww.','................','................'],
+gun:['................','.............www','...........wwwww','............gww.','...........gg.w.','..........gg....','.........gg.....','..yy....gg......','..yyy..gg.......','...yyygg........','....ygyy........','...ddooyy.......','..ddd.ooyy......','.ddd...oo.......','.dd.............','................'],
 claw:['.......ww.......','.......gg.......','......wggw......','.....wggggw.....','....wgg..ggw....','...wgg....ggw...','..wgg......ggw..','..wg........gw..','..wg........gw..','..wgg......ggw..','...wgg.yy.ggw...','....wgyyyygw....','......yooy......','.......oo.......','................','................'],
 sonar:['................','.....tttttt.....','...tt......tt...','..t...tttt...t..','..t..t....t..t..','.t..t......t..t.','.t..t..ww..t..t.','.t....wwww....t.','.......ww.......','......gwwg......','......gggg......','.....gggggg.....','....dddddddd....','................','................','................'],
 lamp:['................','................','.........y......','..www......yy...','..wgww...y......','.wwggww....yyy..','wgwggyw.yy......','wgwggyyw..yyyyy.','wgwggyyw..yyyyy.','wgwggyw.yy......','.wwggww....yyy..','..wgww...y......','..www......yy...','.........y......','................','................'],
