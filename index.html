@@ -39,7 +39,8 @@ button:focus-visible{outline:2px solid #fff}
 #dm{font-size:20px;font-weight:700;color:var(--y)}#dep small{display:block;font-size:12px;color:var(--m);white-space:nowrap}
 #cnt{position:absolute;right:66px;top:8px;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;border-width:10px;border-image-width:10px;white-space:nowrap}#cnt .ic{width:18px;height:18px;background-size:18px}#cnt span+.ic{margin-left:8px}
 #pause{position:absolute;right:10px;top:7px;width:48px;height:46px;padding:0;pointer-events:auto;border-image-source:var(--bS)}#pause i{width:27px;height:27px;background-size:27px;margin:0 auto}
-#msg{position:absolute;left:50%;top:76px;transform:translateX(-50%);max-width:62%;text-align:center;font-size:14px;transition:opacity .3s;opacity:0;background:#081827d9;padding:6px 16px 7px;box-shadow:-4px 0 0 var(--y),4px 0 0 var(--y)}
+#missionHud{position:absolute;left:50%;top:61px;transform:translateX(-50%);background:#081827e6;border:1px solid #bda76c;color:#ffe39a;font-size:12px;padding:4px 11px;white-space:nowrap;max-width:70%;line-height:1.2}#missionHud.ready{border-color:#8df5d8;color:#8df5d8}
+#msg{position:absolute;left:50%;top:91px;transform:translateX(-50%);max-width:62%;text-align:center;font-size:14px;transition:opacity .3s;opacity:0;background:#081827d9;padding:6px 16px 7px;box-shadow:-4px 0 0 var(--y),4px 0 0 var(--y)}
 #act{position:absolute;right:0;bottom:0;width:250px;height:200px}
 #act button{position:absolute;width:68px;height:68px;border:0;border-image:none;padding:0 0 3px;background:var(--kn) center/100% 100% no-repeat;color:var(--l);font-size:11px;line-height:1;pointer-events:auto;touch-action:none;text-shadow:0 1px 0 var(--k),1px 0 0 var(--k),-1px 0 0 var(--k),0 -1px 0 var(--k);opacity:.94}
 #act .ic{width:36px;height:36px;margin:0 auto -4px}
@@ -59,6 +60,7 @@ button:focus-visible{outline:2px solid #fff}
   <div id="dep" class="pl"><span id="dm">0m</span><small id="dz"></small></div>
   <div id="cnt" class="pl"><i class="ic" role="img" aria-label="적재" style="background-image:var(--i-bag)"></i><span id="bn"></span><i class="ic" role="img" aria-label="사진" style="background-image:var(--i-cam)"></i><span id="pn"></span></div>
   <button id="pause" aria-label="일시정지"><i class="ic" style="background-image:var(--i-pause)"></i></button>
+  <div id="missionHud" hidden></div>
   <div id="msg" role="status"></div>
   <div id="card" hidden></div>
   <div id="stick" hidden><i></i></div>
@@ -76,6 +78,7 @@ button:focus-visible{outline:2px solid #fff}
 #bl{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 10px 12px 14px}
 #ship{border-width:10px;border-image-width:10px;font-size:12px;line-height:1.4;color:var(--m)}#sn{font-size:16px;font-weight:700;color:var(--y)}#ship span{display:inline-block}#info{float:right}#nx{width:100%}#ng{height:8px;background:#050c15;margin-top:5px;padding:2px}#nb{display:block;height:100%;background:var(--y)}
 #dive{font-size:18px;min-height:56px}
+#routes{display:flex;gap:5px}#routes button{flex:1;min-width:0;min-height:46px;padding:0 1px 5px;font-size:12px;border-image-source:var(--bS);color:var(--m);line-height:1.15}#routes button.chosen{border-image-source:var(--bY);color:#3a2004}#routes small{display:block;font-size:11px;margin-top:3px}
 #br{margin:8px 8px 8px 0;display:flex;flex-direction:column;min-height:0;border-image-source:var(--plateY)}
 #tabs{display:flex;gap:4px;align-items:center;margin-bottom:6px}#tabs button{min-height:44px;padding:0 10px 5px;border-image-source:var(--bS);color:var(--m)}#tabs button.sel{border-image-source:var(--bY);color:#3a2004}
 #money{margin-left:auto;display:flex;align-items:center;gap:5px;font-weight:700;font-size:17px;color:var(--y)}#money .ic{width:27px;height:27px;background-size:27px}
@@ -89,7 +92,7 @@ button:focus-visible{outline:2px solid #fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <section id="title" class="pan"><h1>ABYSS<br>FRONTIER</h1><p>바다 밑 600m에서 정체불명의 신호가 잡혔다.</p><div id="load"><i></i></div><button id="go" hidden>탐사 시작</button></section>
-<section id="base" class="pan" hidden><div id="bl"><div id="ship" class="pl"><span id="sn"></span><span id="info"></span><span id="nx"></span><div id="ng"><i id="nb"></i></div></div><button id="dive">잠수하기</button></div>
+<section id="base" class="pan" hidden><div id="bl"><div id="ship" class="pl"><span id="sn"></span><span id="info"></span><span id="nx"></span><div id="ng"><i id="nb"></i></div></div><div id="routes" role="group" aria-label="탐사 의뢰"><button id="route-shore" aria-pressed="true">연안 신호<small>30~52m · +120</small></button><button id="route-deep" aria-pressed="false">심층 잔해<small>95~135m · +240</small></button></div><button id="dive">잠수하기</button></div>
 <div id="br" class="pl"><div id="tabs"><button id="t1">강화</button><button id="t2">도감</button><div id="money"><i class="ic" style="background-image:var(--i-coin)"></i><span id="cash"></span></div></div><div id="res"></div><div id="list"><div id="ups"></div><div id="dex"></div></div></div></section>
 <section id="pz" class="pan" hidden><div class="pl box"><b>일시정지</b><button id="cont">계속하기</button><button id="snd" class="s"></button><button id="calm" class="s"></button><button id="quit" class="s">구조 요청 (발견물 절반 잃음)</button></div></section>
 <section id="end" class="pan" hidden><div class="pl box"><h2>신호의 근원을 찾았다</h2><p id="endt"></p><button id="endb">기지로 돌아가기</button></div></section>
@@ -97,6 +100,8 @@ button:focus-visible{outline:2px solid #fff}
 <script src="art.js"></script>
 <script src="world.js"></script>
 <script src="sound.js"></script>
+<script src="mission.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
+
