@@ -40,3 +40,4 @@
 - 2026-12-27 ChatGPT: 생물 10종 v3 시안, 희귀 생물 디자인, 480m 화면 콘셉트 및 docs/ART_UPDATE_2026-12-27.md 추가 (게임 구현 미변경)
 - 2026-12-27 Claude: 도트 UI를 벡터 아이콘과 Pretendard 글꼴로 교체(`ui.js`, 조준·체력은 `#u` 캔버스). ChatGPT의 생물 v3 시트를 잘라 `creatures.png`로 적용하고 유영 동작 추가
 - 2026-12-27 ChatGPT: 추가 물고기 12종 원본 시트와 docs/FISH_COLLECTION_2026-12-27.md 추가 (종 등록·게임 구현 미변경)
+- 2026-12-27 Claude: 물고기 12종을 게임에 등록(총 22종). `tools/build_creatures.py`가 원본 시트에서 `creatures.png`와 `FISH` 좌표를 만든다

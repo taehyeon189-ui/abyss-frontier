@@ -26,7 +26,7 @@ const flip=c=>{const f=mk(c.width,c.height),g=f.getContext('2d');g.translate(c.w
 const OUT=hex('#0b1626'),WHT=hex('#f4f8ef'),BLK=hex('#0a0f1a');
 const eye=(s,x,y,b)=>{s.px(x,y,BLK);s.px(x+1,y,BLK);s.px(x,y+1,BLK);s.px(x+1,y+1,BLK);s.px(x,y,WHT);if(b){s.px(x-1,y,WHT);s.px(x-1,y+1,WHT)}};
 
-const FISH={"stripe": [0, 0, 34, 24], "sardine": [35, 0, 31, 11], "seahorse": [67, 0, 30, 49], "turtle": [98, 0, 68, 39], "ray": [167, 0, 82, 54], "jelly": [250, 0, 44, 61], "squid": [0, 62, 68, 27], "angler": [69, 62, 62, 40], "eel": [132, 62, 98, 24], "whale": [0, 103, 330, 110]};
+const FISH={"sardine": [0, 0, 31, 11], "clown": [32, 0, 30, 18], "barra": [63, 0, 66, 19], "tang": [130, 0, 36, 20], "puffer": [167, 0, 38, 22], "stripe": [206, 0, 34, 24], "eel": [0, 25, 98, 24], "squid": [99, 25, 68, 27], "tuna": [168, 25, 60, 29], "mahi": [229, 25, 58, 29], "trigger": [0, 55, 46, 31], "moray": [47, 55, 62, 34], "lion": [110, 55, 46, 36], "turtle": [157, 55, 68, 39], "angler": [226, 55, 62, 40], "coel": [0, 96, 88, 48], "seahorse": [89, 96, 30, 49], "sail": [120, 96, 96, 51], "ray": [217, 96, 82, 54], "shark": [0, 151, 110, 56], "jelly": [111, 151, 44, 61], "whale": [0, 213, 330, 110]};
 // creatures.png의 한 장짜리 그림을 움직여 유영 프레임을 만든다. 오른쪽을 본다
 function fishes(img){const F={},src=mk(img.width,img.height),sg=src.getContext('2d');sg.drawImage(img,0,0);
   const cut=(k,n,px,py,fn)=>{const[x,y,w,h]=FISH[k],d=sg.getImageData(x,y,w,h).data,a=[];for(let i=0;i<n;i++){const s=new Spr(w+px*2,h+py*2),T=i/n*6.2832;
@@ -40,6 +40,7 @@ function fishes(img){const F={},src=mk(img.width,img.height),sg=src.getContext('
   F.jelly=cut('jelly',10,5,3,(x,y,T,w,h)=>{const c=w/2,bell=y<h*.38,z=bell?1+.1*Math.sin(T)*(y/(h*.38)):1+.1*Math.sin(T-.6);return[c+(x-c)/z-(bell?0:Math.sin(T+y*.17)*2.2*((y/h-.38)/.62)),y-Math.sin(T)*1.5]});
   F.squid=cut('squid',8,0,3,(x,y,T,w,h)=>{const c=h/2,ten=x<w*.38,z=ten?1:1-.08*Math.sin(T);return[x,c+(y-c)/z-(ten?Math.sin(T+x*.22)*2.4*(1-x/(w*.38)):0)]});
   F.angler=cut('angler',8,0,3,swim(2.6,.1,2));F.eel=cut('eel',12,0,8,(x,y,T,w)=>[x,y-Math.sin(T+x*.085)*(1.2+5*Math.max(0,1-x/w))]);
+  for(const[k,m,q]of[['clown',2,.2],['tang',2.2,.16],['puffer',2,.12],['trigger',2.4,.12],['lion',2,.14],['tuna',3.4,.09],['mahi',3.6,.1],['barra',3.4,.1],['sail',5,.06],['shark',6,.05],['moray',2.4,.12],['coel',4,.07]])F[k]=cut(k,8,0,Math.ceil(m)+1,swim(m,q));
   F.whale=cut('whale',12,0,14,(x,y,T,w)=>[x,y-Math.sin(T+x*.012)*11*Math.max(0,1-x/w)**1.7]);
   return F}
 function loots(){

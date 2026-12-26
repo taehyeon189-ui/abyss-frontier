@@ -27,6 +27,6 @@
 - `art.js` 생물 유영 동작과 코드로 그린 그림
 - `ui.js` 화면 아이콘(벡터)
 - `sound.js` 음악과 효과음
-- `subs.png` 잠수정 3종, `creatures.png` 생물 10종, `reef.png` 산호·해초·바위, `light.png` 얕은 바다 배경
+- `subs.png` 잠수정 3종, `creatures.png` 생물 22종, `reef.png` 산호·해초·바위, `light.png` 얕은 바다 배경
 
 글꼴은 Pretendard이며 SIL Open Font License를 따른다(`OFL.txt`).
