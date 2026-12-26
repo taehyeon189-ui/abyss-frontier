@@ -41,3 +41,4 @@
 - 2026-12-27 Claude: 도트 UI를 벡터 아이콘과 Pretendard 글꼴로 교체(`ui.js`, 조준·체력은 `#u` 캔버스). ChatGPT의 생물 v3 시트를 잘라 `creatures.png`로 적용하고 유영 동작 추가
 - 2026-12-27 ChatGPT: 추가 물고기 12종 원본 시트와 docs/FISH_COLLECTION_2026-12-27.md 추가 (종 등록·게임 구현 미변경)
 - 2026-12-27 Claude: 물고기 12종을 게임에 등록(총 22종). `tools/build_creatures.py`가 원본 시트에서 `creatures.png`와 `FISH` 좌표를 만든다
+- 2026-12-27 Claude: 사용자 의견("물고기가 공격을 안 함")으로 공격 범위와 대상 확대. 느낌표 예고 뒤 돌진, 동시에 덤비는 수는 둘까지, 피격 시 화면 가장자리 붉게

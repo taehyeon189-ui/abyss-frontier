@@ -12,26 +12,26 @@ const UP={
   eng:{n:'엔진',v:[95,108,122,138],u:'',c:[80,220,480]}};
 // 생물: 이름, 등급(0 일반 1 희귀 2 전설), 사냥 보수(p), 체력(hp), 깊이(m), 무리 수, 행동. atk가 있으면 반격한다(피해, 돌진 속도, 먼저 덤비는 거리). touch는 몸에 닿으면 입는 피해
 const SP={
-  stripe:{n:'노랑줄돔',g:0,p:9,hp:1,d:[10,130],k:2,s:[4,6],b:'school',sp:26},
+  stripe:{n:'노랑줄돔',g:0,p:9,hp:1,atk:[2,115,0],d:[10,130],k:2,s:[4,6],b:'school',sp:26},
   sardine:{n:'은빛정어리',g:0,p:5,hp:1,d:[15,190],k:2,s:[10,16],b:'school',sp:38},
   seahorse:{n:'불꽃해마',g:1,p:30,hp:2,d:[60,210],k:2,s:[1,2],b:'float',sp:5},
   turtle:{n:'이끼등거북',g:1,p:50,hp:5,d:[20,180],k:1,s:[1,1],b:'curious',sp:20},
-  ray:{n:'하늘가오리',g:0,p:24,hp:3,atk:[7,120,0],d:[90,330],k:3,s:[1,2],b:'cruise',sp:30},
+  ray:{n:'하늘가오리',g:0,p:24,hp:3,atk:[8,120,130],d:[90,330],k:3,s:[1,2],b:'cruise',sp:30},
   jelly:{n:'달빛해파리',g:0,p:16,hp:2,d:[170,470],k:5,s:[2,5],b:'float',sp:6,l:[90,'#54cfd6']},
-  squid:{n:'유리오징어',g:1,p:50,hp:4,d:[230,450],k:3,s:[1,3],b:'shy',sp:26,l:[46,'#da7ba6']},
-  angler:{n:'초롱아귀',g:1,p:80,hp:7,atk:[12,135,175],d:[320,600],k:3,s:[1,1],b:'lure',sp:14,l:[60,'#a8ffc8']},
-  eel:{n:'은하장어',g:1,p:105,hp:9,atk:[10,165,130],d:[380,600],k:2,s:[1,1],b:'cruise',sp:34,l:[80,'#8ff5d0']},
-  clown:{n:'흰동가리',g:0,p:10,hp:1,d:[10,100],k:2,s:[2,3],b:'school',sp:18},
-  tang:{n:'블루탱',g:0,p:12,hp:2,d:[15,150],k:2,s:[3,5],b:'school',sp:28},
-  mahi:{n:'만새기',g:0,p:32,hp:3,d:[10,130],k:2,s:[1,2],b:'cruise',sp:46},
-  tuna:{n:'참다랑어',g:0,p:34,hp:4,d:[40,260],k:2,s:[2,4],b:'school',sp:58},
-  puffer:{n:'점박이복어',g:0,p:26,hp:3,touch:6,d:[30,200],k:2,s:[1,1],b:'float',sp:8},
-  trigger:{n:'무늬쥐치',g:0,p:32,hp:4,atk:[6,120,80],d:[40,180],k:2,s:[1,1],b:'cruise',sp:24},
-  lion:{n:'쏠배감펭',g:1,p:44,hp:3,touch:8,d:[60,230],k:2,s:[1,1],b:'float',sp:7},
-  sail:{n:'돛새치',g:1,p:110,hp:8,atk:[14,205,0],d:[40,220],k:1,s:[1,1],b:'cruise',sp:66},
-  barra:{n:'바라쿠다',g:1,p:48,hp:4,atk:[9,170,115],d:[110,300],k:2,s:[1,2],b:'cruise',sp:40},
-  shark:{n:'암초상어',g:1,p:130,hp:12,atk:[15,150,145],d:[140,420],k:2,s:[1,1],b:'cruise',sp:36},
-  moray:{n:'얼룩곰치',g:1,p:62,hp:6,atk:[11,140,90],d:[150,420],k:3,s:[1,1],b:'lurk',sp:6},
+  squid:{n:'유리오징어',g:1,p:50,hp:4,atk:[6,130,0],d:[230,450],k:3,s:[1,3],b:'shy',sp:26,l:[46,'#da7ba6']},
+  angler:{n:'초롱아귀',g:1,p:80,hp:7,atk:[12,130,250],d:[320,600],k:3,s:[1,1],b:'lure',sp:14,l:[60,'#a8ffc8']},
+  eel:{n:'은하장어',g:1,p:105,hp:9,atk:[10,150,230],d:[380,600],k:2,s:[1,1],b:'cruise',sp:34,l:[80,'#8ff5d0']},
+  clown:{n:'흰동가리',g:0,p:10,hp:1,atk:[2,115,90],d:[10,100],k:2,s:[2,3],b:'school',sp:18},
+  tang:{n:'블루탱',g:0,p:12,hp:2,atk:[2,115,0],d:[15,150],k:2,s:[3,5],b:'school',sp:28},
+  mahi:{n:'만새기',g:0,p:32,hp:3,atk:[4,140,0],d:[10,130],k:2,s:[1,2],b:'cruise',sp:46},
+  tuna:{n:'참다랑어',g:0,p:34,hp:4,atk:[4,160,0],d:[40,260],k:2,s:[2,4],b:'school',sp:58},
+  puffer:{n:'점박이복어',g:0,p:26,hp:3,touch:4,d:[30,200],k:2,s:[1,1],b:'float',sp:8},
+  trigger:{n:'무늬쥐치',g:0,p:32,hp:4,atk:[5,120,190],d:[20,180],k:3,s:[1,1],b:'cruise',sp:24},
+  lion:{n:'쏠배감펭',g:1,p:44,hp:3,touch:5,d:[60,230],k:2,s:[1,1],b:'float',sp:7},
+  sail:{n:'돛새치',g:1,p:110,hp:8,atk:[10,175,170],d:[40,220],k:1,s:[1,1],b:'cruise',sp:66},
+  barra:{n:'바라쿠다',g:1,p:48,hp:4,atk:[6,150,220],d:[60,300],k:3,s:[1,2],b:'cruise',sp:40},
+  shark:{n:'암초상어',g:1,p:130,hp:12,atk:[12,135,270],d:[100,440],k:3,s:[1,1],b:'cruise',sp:36},
+  moray:{n:'얼룩곰치',g:1,p:62,hp:6,atk:[11,135,190],d:[150,420],k:3,s:[1,1],b:'lurk',sp:6},
   coel:{n:'별실러캔스',g:2,p:260,hp:14,d:[420,600],k:1,s:[1,1],b:'float',sp:12},
   whale:{n:'등불고래',g:2,p:450,hp:34,d:[280,640],k:0}};
 const LT={pearl:{n:'진주조개',v:24},ore:{n:'구리 광석',v:32},crystal:{n:'푸른 수정',v:58},chest:{n:'금화 상자',v:150},tablet:{n:'고대 석판',v:130},signal:{n:'신호 장치 조각',v:240}};
@@ -114,13 +114,15 @@ function grab(){if(st!=='dive')return;if(!near){Snd.no();say('가까이에 채�
   if(bagv.length>=val('bag')){Snd.no();say('적재함이 가득 찼습니다. 기지로 복귀하세요');return}
   loot=loot.filter(q=>q!==o);bagv.push(o.k);o.k==='signal'||o.k==='chest'?Snd.rare():Snd.get();say(`${LT[o.k].n} 획득  +${LT[o.k].v}`,1.8);for(let i=0;i<14;i++)parts.push({x:o.x,y:o.y,vx:(rnd()-.5)*70,vy:(rnd()-.5)*70,l:.7,c:'#ffe9a0'});near=null}
 function sonar(){if(st!=='dive'||ping>2.6)return;if(sub.p<5){Snd.no();say('전력이 부족합니다',1.5);return}sub.p-=5;ping=5;Snd.ping();sub.px=sub.x;sub.py=sub.y;Snd.echo&&loot.filter(o=>Math.hypot(o.x-sub.x,o.y-sub.y)<520).slice(0,5).forEach((o,i)=>Snd.echo(4+i))}
-function hurt(n,m){if(sub.inv>0)return;sub.h-=n;sub.inv=.9;shake=6;Snd.hit();if(m)say(m,2);for(let i=0;i<10;i++)parts.push({x:sub.x+(rnd()-.5)*40,y:sub.y,vx:(rnd()-.5)*50,vy:-20-rnd()*40,l:1.2,b:1})}
+function hurt(n,m){if(sub.inv>0)return;sub.h-=n;sub.inv=.6;shake=6;$('hit').style.transition='none';$('hit').style.opacity=1;setTimeout(()=>{$('hit').style.transition='opacity .5s';$('hit').style.opacity=0},60);Snd.hit();if(m)say(m,2);for(let i=0;i<10;i++)parts.push({x:sub.x+(rnd()-.5)*40,y:sub.y,vx:(rnd()-.5)*50,vy:-20-rnd()*40,l:1.2,b:1})}
 function home(res){const lost=res?Math.floor(bagv.length/2):0;let keep=bagv.slice();for(let i=0;i<lost;i++)keep.splice(rnd()*keep.length|0,1);
   let lv=0,pv=0;for(const k of keep)lv+=LT[k].v;for(const q of kills)pv+=q.v;const cnt=kills.reduce((a,q)=>a+q.n,0);pv=Math.round(pv*(res?.5:1));sv.money+=lv+pv;sv.best=Math.max(sv.best,sub.max);save();
   $('res').textContent=(res?'구조되었습니다. 사냥 보수와 발견물의 절반을 잃었습니다. ':'무사히 복귀했습니다. ')+`최대 ${sub.max|0}m, 사냥 ${cnt}마리 +${pv}, 발견물 ${keep.length}개 +${lv}`;st='base';newDive(true);show()}
 
 const inp={x:0,y:0,b:false},key={};let sid=null,so;
+let atkN=0;
 function moveCr(dt,s,bo){
+  atkN=0;for(const c of cr)if(c.ag&&c.bite<=0)atkN++;      // 한꺼번에 덤비는 수는 둘까지
   // 생물
   for(const c of cr){if(Math.abs(c.x-s.x)>620||Math.abs(c.y-s.y)>460)continue;const q=c.s,o=c.L0,X=c.x-s.x,Y=c.y-s.y,D=Math.hypot(X,Y)||1;c.fl-=dt;c.mad-=dt;c.bite-=dt;
     if(c.lead){o.t-=dt;if(o.t<0){o.t=2.5+rnd()*4;for(let i=0;i<12;i++){const a=rnd()*TAU,r=40+rnd()*150,tx=o.x+Math.cos(a)*r,ty=o.y+Math.sin(a)*r*.45;if(freeAt(tx,ty,30)&&(ty-SEA)*M>q.d[0]-10&&(ty-SEA)*M<q.d[1]+20){o.tx=tx;o.ty=ty;break}}}
@@ -128,9 +130,13 @@ function moveCr(dt,s,bo){
       if(q.b==='curious'&&D<190&&D>75&&see(c.x,c.y)){o.tx=s.x-s.f*20;o.ty=s.y-46;o.t=1}if(q.b==='lure'&&s.lamp&&D<210&&D>62&&see(c.x,c.y)){o.tx=s.x;o.ty=s.y;o.t=.6}}
     let wx=(o.x+c.ox-c.x)*1.4,wy=(o.y+c.oy-c.y)*1.4;const w=Math.hypot(wx,wy),mx2=q.sp*1.7;if(w>mx2){wx*=mx2/w;wy*=mx2/w}
     const sc=q.b==='school'?(bo?110:62):q.b==='shy'?(inCone(c.x,c.y)?150:60):q.b==='cruise'?44:0;if(sc&&D<sc){const z=(q.b==='shy'?150:95);wx+=X/D*z;wy+=Y/D*z}
-    const K=q.atk;if(K&&c.bite<=0&&(c.mad>0||(K[2]&&D<K[2]&&st==='dive'&&see(c.x,c.y)))&&D<380&&st==='dive'){wx=-X/D*K[1];wy=-Y/D*K[1];c.mad=Math.max(c.mad,.5);if(D<s.rx*.75+F[c.k][0].width*.22){c.bite=1.7;hurt(K[0],q.n+'의 공격');if(c.k==='eel')s.p=Math.max(0,s.p-6);c.vx=X/D*150;c.vy=Y/D*150}}
+    // 공격: 알아채면 느낌표를 띄우고, 몸을 움츠렸다가(ch<.35) 돌진한다
+    const K=q.atk,hot=K&&st==='dive'&&D<430&&(c.ag||atkN<2)&&(c.mad>0||(K[2]&&D<K[2]&&see(c.x,c.y)));if(!hot)c.ag=0;else if(!c.ag&&c.bite<=0)atkN++;
+    if(hot&&c.bite<=0){if(!c.ag){c.ag=1;c.ch=0;pop(c.x,c.y-F[c.k][0].height*.6-6,'!','#ff7a5c');if(q.hp>3)Snd.growl()}c.mad=Math.max(c.mad,K[2]?1.2:.2);
+      c.ch=D<190?c.ch+dt:0;if(c.ch>1.25)c.ch=0;const v=D>=190?K[1]*.9:c.ch<.35?-26:K[1]*1.45;wx=-X/D*v;wy=-Y/D*v;
+      if(Math.abs(X)<s.rx*.8+F[c.k][0].width*.34&&Math.abs(Y)<s.ry*.8+F[c.k][0].height*.34){c.bite=2.2;c.ch=0;hurt(K[0],q.n+'의 공격');if(c.k==='eel')s.p=Math.max(0,s.p-6);c.vx=X/D*150;c.vy=Y/D*150}}
     else if(c.bite>0&&K){wx=X/D*70;wy=Y/D*70}else if(!K&&c.mad>0&&D<340){const z=c.k==='turtle'?52:c.k==='jelly'?16:105;wx=X/D*z;wy=Y/D*z}
-    c.vx+=(wx-c.vx)*dt*3;c.vy+=(wy-c.vy)*dt*3;const x2=c.x+c.vx*dt,y2=c.y+c.vy*dt;const hw=Math.max(10,F[c.k][0].width*.34);if(!isSolid(x2+Math.sign(c.vx)*hw,y2)&&y2>SEA+14)c.x=x2;else c.vx*=-.4;if(!isSolid(c.x,y2+Math.sign(c.vy)*10)&&y2>SEA+14)c.y=y2;else c.vy*=-.4;if(Math.abs(c.vx)>3)c.f=c.vx>0?1:-1;
+    const ez=hot?6:3;c.vx+=(wx-c.vx)*dt*ez;c.vy+=(wy-c.vy)*dt*ez;const x2=c.x+c.vx*dt,y2=c.y+c.vy*dt;const hw=Math.max(10,F[c.k][0].width*.34);if(!isSolid(x2+Math.sign(c.vx)*hw,y2)&&y2>SEA+14)c.x=x2;else c.vx*=-.4;if(!isSolid(c.x,y2+Math.sign(c.vy)*10)&&y2>SEA+14)c.y=y2;else c.vy*=-.4;if(Math.abs(c.vx)>3)c.f=c.vx>0?1:-1;
     c.ph+=dt*(4+Math.hypot(c.vx,c.vy)*.09);if(st==='dive'&&q.touch&&s.inv<=0&&Math.abs(X)<s.rx*.8+F[c.k][0].width*.32&&Math.abs(Y)<s.ry*.8+F[c.k][0].height*.32){hurt(q.touch,q.n+'의 가시에 찔렸습니다');s.vx-=X/D*60;s.vy-=Y/D*60}if(st==='dive'&&c.k==='jelly'&&D<s.rx*.8+8&&s.inv<=0){s.inv=1.2;s.p=Math.max(0,s.p-8);shake=3;Snd.no();say('해파리에 닿아 전력이 흘러나갔습니다',1.8)}}
 }
 function tickDive(dt){const s=sub,d=depth();s.max=Math.max(s.max,d);
@@ -218,9 +224,9 @@ function overlay(cx,cy){u.setTransform(UD,0,0,UD,0,0);u.clearRect(0,0,CSSW,CSSH)
   const bar=(x,y,w,v)=>{u.fillStyle='#081827d9';pill(x-w/2-2,y-2,w+4,9);u.fillStyle='#ff7a5c';if(v>0)pill(x-w/2,y,w*cl(v,0,1),5)};
   for(const c of cr)if(c.hp<c.s.hp&&vis(c.x-40,c.y-40,80,80)){const i=F[c.k][0];bar(X(c.x),Y(c.y-i.height/2)-13,cl(i.width*.8,28,56),c.hp/c.s.hp)}
   const wq=whale&&whale.hp>0?whaleC():null;if(wq&&whale.hp<SP.whale.hp)bar(X(wq.x),whale.y*K-10,sv.calm?80:170,whale.hp/SP.whale.hp);
-  if(tgt){if(tgt.wh){if(wq)aim(X(wq.x),Y(wq.y),(sv.calm?64:150)*K,(sv.calm?28:54)*K,'#ffc84a')}else{const i=F[tgt.k][0];aim(X(tgt.c.x),Y(tgt.c.y),(i.width/2+5)*K,(i.height/2+4)*K,tgt.c.mad>0&&tgt.c.s.atk?'#ff7a5c':'#ffc84a')}}
+  if(tgt){if(tgt.wh){if(wq)aim(X(wq.x),Y(wq.y),(sv.calm?64:150)*K,(sv.calm?28:54)*K,'#ffc84a')}else{const i=F[tgt.k][0];aim(X(tgt.c.x),Y(tgt.c.y),(i.width/2+5)*K,(i.height/2+4)*K,tgt.c.ag?'#ff7a5c':'#ffc84a')}}
   if(near){const n=near.k==='core'?26:15;aim(X(near.x),Y(near.y),n*K,n*K,'#8df5d8')}
-  u.font='800 15px P,sans-serif';u.textAlign='center';u.lineWidth=4;for(const p of pops){u.globalAlpha=cl(p.l*2,0,1);u.strokeStyle='#081827';u.strokeText(p.s,X(p.x),Y(p.y));u.fillStyle=p.c;u.fillText(p.s,X(p.x),Y(p.y))}u.globalAlpha=1}
+  u.textAlign='center';u.lineWidth=4;for(const p of pops){u.font=`800 ${p.s==='!'?26:15}px P,sans-serif`;u.globalAlpha=cl(p.l*2,0,1);u.strokeStyle='#081827';u.strokeText(p.s,X(p.x),Y(p.y));u.fillStyle=p.c;u.fillText(p.s,X(p.x),Y(p.y))}u.globalAlpha=1}
 
 const show=()=>{$('hud').hidden=!(st==='dive');$('title').hidden=!(st==='title'||st==='load');$('base').hidden=st!=='base';$('pz').hidden=st!=='pause';$('end').hidden=st!=='end';if(st==='base')drawBase();if(st!=='dive'){inp.x=inp.y=0;inp.b=inp.fire=false;sid=null;$('stick').hidden=true;Snd.tick(0,-1,false)}
   $('snd').textContent='소리: '+(sv.snd?'켜짐':'꺼짐');$('calm').textContent='거대 생물: '+(sv.calm?'작고 멀게':'원래 크기')};
