@@ -1,6 +1,7 @@
 // 화면 아이콘(벡터). HTML에서는 <i class="ic" data-i="이름">으로 쓴다
 const ICON={
 gun:'<path d="M4 20 17 7"/><path d="M13.5 4.5 20.5 3.5 19.5 10.5Z" fill="currentColor"/><path d="M4.5 15.5 8.5 19.5"/><path d="M8 12l4 4"/>',
+zap:'<path d="M13 5.500 8.500 12.500H12L11 18.500 15.500 11H12z" fill="currentColor"/><path d="M5.500 6.500a9 9 0 0 0 0 11M18.500 6.500a9 9 0 0 1 0 11"/>',
 claw:'<path d="M12 3v5"/><path d="M12 8C7 8.500 5 12 6 16l3.500 3.500"/><path d="M12 8c5 .5 7 4 6 8l-3.500 3.500"/><circle cx="12" cy="8" r="1.700" fill="currentColor"/>',
 sonar:'<circle cx="12" cy="12" r="1.800" fill="currentColor"/><path d="M8 16a5.600 5.600 0 0 1 0-8M16 8a5.600 5.600 0 0 1 0 8M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/>',
 lamp:'<path d="M3 10h8v4H3z" fill="currentColor"/><path d="M11 10l4-3v10l-4-3z" fill="currentColor"/><path d="M18.500 12H22M18 7.500l2.500-1.500M18 16.500l2.500 1.500"/>',
