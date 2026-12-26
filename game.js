@@ -114,7 +114,7 @@ function grab(){if(st!=='dive')return;if(!near){Snd.no();say('가까이에 채�
   if(bagv.length>=val('bag')){Snd.no();say('적재함이 가득 찼습니다. 기지로 복귀하세요');return}
   loot=loot.filter(q=>q!==o);bagv.push(o.k);o.k==='signal'||o.k==='chest'?Snd.rare():Snd.get();say(`${LT[o.k].n} 획득  +${LT[o.k].v}`,1.8);for(let i=0;i<14;i++)parts.push({x:o.x,y:o.y,vx:(rnd()-.5)*70,vy:(rnd()-.5)*70,l:.7,c:'#ffe9a0'});near=null}
 function sonar(){if(st!=='dive'||ping>2.6)return;if(sub.p<5){Snd.no();say('전력이 부족합니다',1.5);return}sub.p-=5;ping=5;Snd.ping();sub.px=sub.x;sub.py=sub.y;Snd.echo&&loot.filter(o=>Math.hypot(o.x-sub.x,o.y-sub.y)<520).slice(0,5).forEach((o,i)=>Snd.echo(4+i))}
-function hurt(n,m){if(sub.inv>0)return;sub.h-=n;sub.inv=.6;shake=6;$('hit').style.transition='none';$('hit').style.opacity=1;setTimeout(()=>{$('hit').style.transition='opacity .5s';$('hit').style.opacity=0},60);Snd.hit();if(m)say(m,2);for(let i=0;i<10;i++)parts.push({x:sub.x+(rnd()-.5)*40,y:sub.y,vx:(rnd()-.5)*50,vy:-20-rnd()*40,l:1.2,b:1})}
+function hurt(n,m){if(sub.inv>0||sub.dj>0)return;sub.h-=n;sub.inv=.6;shake=6;$('hit').style.transition='none';$('hit').style.opacity=1;setTimeout(()=>{$('hit').style.transition='opacity .5s';$('hit').style.opacity=0},60);Snd.hit();if(m)say(m,2);for(let i=0;i<10;i++)parts.push({x:sub.x+(rnd()-.5)*40,y:sub.y,vx:(rnd()-.5)*50,vy:-20-rnd()*40,l:1.2,b:1})}
 function home(res){const lost=res?Math.floor(bagv.length/2):0;let keep=bagv.slice();for(let i=0;i<lost;i++)keep.splice(rnd()*keep.length|0,1);
   let lv=0,pv=0;for(const k of keep)lv+=LT[k].v;for(const q of kills)pv+=q.v;const cnt=kills.reduce((a,q)=>a+q.n,0);pv=Math.round(pv*(res?.5:1));sv.money+=lv+pv;sv.best=Math.max(sv.best,sub.max);save();
   $('res').textContent=(res?'구조되었습니다. 사냥 보수와 발견물의 절반을 잃었습니다. ':'무사히 복귀했습니다. ')+`최대 ${sub.max|0}m, 사냥 ${cnt}마리 +${pv}, 발견물 ${keep.length}개 +${lv}`;st='base';newDive(true);show()}
@@ -132,15 +132,18 @@ function moveCr(dt,s,bo){
     const sc=q.b==='school'?(bo?110:62):q.b==='shy'?(inCone(c.x,c.y)?150:60):q.b==='cruise'?44:0;if(sc&&D<sc){const z=(q.b==='shy'?150:95);wx+=X/D*z;wy+=Y/D*z}
     // 공격: 알아채면 느낌표를 띄우고, 몸을 움츠렸다가(ch<.35) 돌진한다
     const K=q.atk,hot=K&&st==='dive'&&D<430&&(c.ag||atkN<2)&&(c.mad>0||(K[2]&&D<K[2]&&see(c.x,c.y)));if(!hot)c.ag=0;else if(!c.ag&&c.bite<=0)atkN++;
-    if(hot&&c.bite<=0){if(!c.ag){c.ag=1;c.ch=0;pop(c.x,c.y-F[c.k][0].height*.6-6,'!','#ff7a5c');if(q.hp>3)Snd.growl()}c.mad=Math.max(c.mad,K[2]?1.2:.2);
-      c.ch=D<190?c.ch+dt:0;if(c.ch>1.25)c.ch=0;const v=D>=190?K[1]*.9:c.ch<.35?-26:K[1]*1.45;wx=-X/D*v;wy=-Y/D*v;
-      if(Math.abs(X)<s.rx*.8+F[c.k][0].width*.34&&Math.abs(Y)<s.ry*.8+F[c.k][0].height*.34){c.bite=2.2;c.ch=0;hurt(K[0],q.n+'의 공격');if(c.k==='eel')s.p=Math.max(0,s.p-6);c.vx=X/D*150;c.vy=Y/D*150}}
+    if(hot&&c.bite<=0){if(!c.ag){c.ag=1;c.ch=0;if(sv.tut<4&&sv.tut>=2){sv.tut=4;say('붉은 길이 보이면 비키세요. 회피를 누르면 빠르게 피합니다',5)}pop(c.x,c.y-F[c.k][0].height*.6-6,'!','#ff7a5c');if(q.hp>3)Snd.growl()}c.mad=Math.max(c.mad,K[2]?1.2:.2);
+      // ch: 0~.75 움츠림(.6에서 방향 고정) → ~1.5 고정된 방향으로 직진 → ~2.9 숨 고르기. 직진 중에만 피해를 준다
+      if(c.ch===0&&D>=200){wx=-X/D*K[1]*.75;wy=-Y/D*K[1]*.75}else{if(c.ch<.6){c.ax=-X/D;c.ay=-Y/D}c.ch+=dt;if(c.ch>2.9)c.ch=0;
+        const v=c.ch<.75?-22:c.ch<1.5?K[1]*1.5:0;wx=c.ax*v;wy=c.ay*v;if(c.ch>=1.5){wx=X/D*26;wy=Y/D*18}
+        if(c.ch>.75&&c.ch<1.55&&Math.abs(X)<s.rx*.72+F[c.k][0].width*.28&&Math.abs(Y)<s.ry*.72+F[c.k][0].height*.28&&!(s.dj>0)){c.bite=2.2;c.ch=0;hurt(K[0],q.n+'의 공격');if(c.k==='eel')s.p=Math.max(0,s.p-6);c.vx=X/D*150;c.vy=Y/D*150}}}
     else if(c.bite>0&&K){wx=X/D*70;wy=Y/D*70}else if(!K&&c.mad>0&&D<340){const z=c.k==='turtle'?52:c.k==='jelly'?16:105;wx=X/D*z;wy=Y/D*z}
-    const ez=hot?6:3;c.vx+=(wx-c.vx)*dt*ez;c.vy+=(wy-c.vy)*dt*ez;const x2=c.x+c.vx*dt,y2=c.y+c.vy*dt;const hw=Math.max(10,F[c.k][0].width*.34);if(!isSolid(x2+Math.sign(c.vx)*hw,y2)&&y2>SEA+14)c.x=x2;else c.vx*=-.4;if(!isSolid(c.x,y2+Math.sign(c.vy)*10)&&y2>SEA+14)c.y=y2;else c.vy*=-.4;if(Math.abs(c.vx)>3)c.f=c.vx>0?1:-1;
+    const ez=hot?(c.ch>.75&&c.ch<1.5?12:6):3;c.vx+=(wx-c.vx)*dt*ez;c.vy+=(wy-c.vy)*dt*ez;const x2=c.x+c.vx*dt,y2=c.y+c.vy*dt;const hw=Math.max(10,F[c.k][0].width*.34);if(!isSolid(x2+Math.sign(c.vx)*hw,y2)&&y2>SEA+14)c.x=x2;else c.vx*=-.4;if(!isSolid(c.x,y2+Math.sign(c.vy)*10)&&y2>SEA+14)c.y=y2;else c.vy*=-.4;if(c.ag&&c.ch<1.5)c.f=X>0?(c.ch>.75?(c.vx>0?1:-1):-1):(c.ch>.75?(c.vx>0?1:-1):1);else if(Math.abs(c.vx)>3)c.f=c.vx>0?1:-1;
     c.ph+=dt*(4+Math.hypot(c.vx,c.vy)*.09);if(st==='dive'&&q.touch&&s.inv<=0&&Math.abs(X)<s.rx*.8+F[c.k][0].width*.32&&Math.abs(Y)<s.ry*.8+F[c.k][0].height*.32){hurt(q.touch,q.n+'의 가시에 찔렸습니다');s.vx-=X/D*60;s.vy-=Y/D*60}if(st==='dive'&&c.k==='jelly'&&D<s.rx*.8+8&&s.inv<=0){s.inv=1.2;s.p=Math.max(0,s.p-8);shake=3;Snd.no();say('해파리에 닿아 전력이 흘러나갔습니다',1.8)}}
 }
 function tickDive(dt){const s=sub,d=depth();s.max=Math.max(s.max,d);
   let ix=inp.x+((key.ArrowRight||key.KeyD)?1:0)-((key.ArrowLeft||key.KeyA)?1:0),iy=inp.y+((key.ArrowDown||key.KeyS)?1:0)-((key.ArrowUp||key.KeyW)?1:0);const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m}
+  s.dj-=dt;s.dc-=dt;if(inp.dg){inp.dg=false;if(!(s.dc>0)&&s.p>=3){s.p-=3;s.dc=.9;s.dj=.38;const n=m>.15?1/Math.hypot(ix,iy):0;s.vx+=(n?ix*n:s.f)*270;s.vy+=(n?iy*n:0)*270;Snd.dash();for(let i=0;i<16;i++)parts.push({x:s.x+(rnd()-.5)*50,y:s.y+(rnd()-.5)*26,vx:-s.vx*.25,vy:-10-rnd()*25,l:.9,b:1})}}
   const bo=(inp.b||key.ShiftLeft)&&s.p>0&&m>.1,mx=val('eng')*(bo?1.75:1)*(s.p<=0?.6:1),ac=mx*2.1;
   s.vx+=(ix*ac-s.vx*2.1)*dt;s.vy+=(iy*ac-s.vy*2.1)*dt;if(m>.15){if(Math.abs(ix)>.15)s.f=ix>0?1:-1;}
   let ta=m>.2?Math.atan2(iy,Math.abs(ix)+.35):s.at||0;s.at=ta;s.e=(s.e||0)+(ta-(s.e||0))*Math.min(1,dt*5);s.a=s.f>0?s.e:Math.PI-s.e;
@@ -220,6 +223,8 @@ function overlay(cx,cy){u.setTransform(UD,0,0,UD,0,0);u.clearRect(0,0,CSSW,CSSH)
   if(ping>0){const r=(5-ping)*260;if(r<640){const a=cl(1-r/640,0,1);ring(X(sub.px),Y(sub.py),r*K,'#7ff0e0',2.5,a);ring(X(sub.px),Y(sub.py),Math.max(1,r-14)*K,'#7ff0e0',1.2,a*.5)}
     for(const o of loot){const D=Math.hypot(o.x-sub.px,o.y-sub.py);if(D>r||(D>620&&o.k!=='core'&&!o.sig)||D>1500)continue;const x=cl(X(o.x),22,CSSW-22),y=cl(Y(o.y),22,CSSH-22),c=o.k==='core'||o.sig?'#c9a8ff':'#7ff0e0',q=t*1.4%1,a=cl(ping,0,1);ring(x,y,6+q*10,c,2,(1-q)*a);u.globalAlpha=a;u.fillStyle=c;u.beginPath();u.arc(x,y,3.5,0,TAU);u.fill();u.globalAlpha=1}}
   const aim=(x,y,a,b,c)=>{const q=8;for(const[w,k]of[[4.5,'#0818278c'],[2,c]]){u.strokeStyle=k;u.lineWidth=w;u.beginPath();for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const px=x+i*a,py=y+j*b;u.moveTo(px-i*q*1.5,py);u.lineTo(px-i*q*.6,py);u.quadraticCurveTo(px,py,px,py-j*q*.6);u.lineTo(px,py-j*q*1.5)}u.stroke()}};
+  // 돌진할 길을 미리 보여 준다
+  for(const c of cr)if(c.ag&&c.ch>0&&c.ch<.75&&vis(c.x-60,c.y-60,120,120)){const L=Math.max(0,c.s.atk[1]*1.1)+F[c.k][0].width*.5,w=(F[c.k][0].height*.5+6)*K,x=X(c.x),y=Y(c.y),a=c.ax*L*K,b=c.ay*L*K,gr=u.createLinearGradient(x,y,x+a,y+b);gr.addColorStop(0,'#ff5a4000');gr.addColorStop(.25,'#ff5a40');gr.addColorStop(1,'#ff5a4000');u.globalAlpha=c.ch>.6?.75:.2+c.ch*.5;u.strokeStyle=gr;u.lineWidth=w;u.lineCap='butt';u.beginPath();u.moveTo(x,y);u.lineTo(x+a,y+b);u.stroke();u.globalAlpha=1;u.lineCap='round'}
   const pill=(x,y,w,h)=>{u.beginPath();u.arc(x+h/2,y+h/2,h/2,1.5708,4.7124);u.arc(x+Math.max(h,w)-h/2,y+h/2,h/2,-1.5708,1.5708);u.fill()};
   const bar=(x,y,w,v)=>{u.fillStyle='#081827d9';pill(x-w/2-2,y-2,w+4,9);u.fillStyle='#ff7a5c';if(v>0)pill(x-w/2,y,w*cl(v,0,1),5)};
   for(const c of cr)if(c.hp<c.s.hp&&vis(c.x-40,c.y-40,80,80)){const i=F[c.k][0];bar(X(c.x),Y(c.y-i.height/2)-13,cl(i.width*.8,28,56),c.hp/c.s.hp)}
@@ -228,7 +233,7 @@ function overlay(cx,cy){u.setTransform(UD,0,0,UD,0,0);u.clearRect(0,0,CSSW,CSSH)
   if(near){const n=near.k==='core'?26:15;aim(X(near.x),Y(near.y),n*K,n*K,'#8df5d8')}
   u.textAlign='center';u.lineWidth=4;for(const p of pops){u.font=`800 ${p.s==='!'?26:15}px P,sans-serif`;u.globalAlpha=cl(p.l*2,0,1);u.strokeStyle='#081827';u.strokeText(p.s,X(p.x),Y(p.y));u.fillStyle=p.c;u.fillText(p.s,X(p.x),Y(p.y))}u.globalAlpha=1}
 
-const show=()=>{$('hud').hidden=!(st==='dive');$('title').hidden=!(st==='title'||st==='load');$('base').hidden=st!=='base';$('pz').hidden=st!=='pause';$('end').hidden=st!=='end';if(st==='base')drawBase();if(st!=='dive'){inp.x=inp.y=0;inp.b=inp.fire=false;sid=null;$('stick').hidden=true;Snd.tick(0,-1,false)}
+const show=()=>{$('hud').hidden=!(st==='dive');$('title').hidden=!(st==='title'||st==='load');$('base').hidden=st!=='base';$('pz').hidden=st!=='pause';$('end').hidden=st!=='end';if(st==='base')drawBase();if(st!=='dive'){inp.x=inp.y=0;inp.b=inp.fire=inp.dg=false;sid=null;$('stick').hidden=true;Snd.tick(0,-1,false)}
   $('snd').textContent='소리: '+(sv.snd?'켜짐':'꺼짐');$('calm').textContent='거대 생물: '+(sv.calm?'작고 멀게':'원래 크기')};
 let tab='ups';function drawBase(){$('cash').textContent=sv.money.toLocaleString();$('sn').textContent=`잠수정 ${tier()+1}호`;$('info').textContent=`최고 ${sv.best|0}m`;const nx=lvs()<5?5:lvs()<11?11:0;$('nx').textContent=nx?`다음 잠수정까지 강화 ${nx-lvs()}번`:'최종 잠수정';$('nb').style.width=(nx===5?lvs()/5:nx?(lvs()-5)/6:1)*100+'%';
   $('ups').hidden=tab!=='ups';$('dex').hidden=tab!=='dex';$('t1').classList.toggle('sel',tab==='ups');$('t2').classList.toggle('sel',tab==='dex');
@@ -248,9 +253,9 @@ cv.addEventListener('pointerdown',e=>{const p=loc(e);if(st!=='dive'||sid!==null|
 addEventListener('pointermove',e=>{if(e.pointerId!==sid)return;const p=loc(e);let x=p.x-so.x,y=p.y-so.y;const d=Math.hypot(x,y);if(d>46){x*=46/d;y*=46/d}$('stick').firstChild.style.transform=`translate(${x}px,${y}px)`;const m=Math.hypot(x,y);inp.x=m<6?0:x/46;inp.y=m<6?0:y/46});
 const up=e=>{if(e.pointerId===sid){sid=null;inp.x=inp.y=0;$('stick').hidden=true}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 const tap=(i,fn)=>$(i).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
-const lampT=()=>{sub.lamp=!sub.lamp;Snd.get()};tap('shot',()=>{inp.fire=true;shoot()});for(const n of['pointerup','pointercancel','pointerleave'])$('shot').addEventListener(n,()=>{inp.fire=false});tap('grab',grab);tap('sonar',sonar);tap('lamp',lampT);tap('boost',()=>{inp.b=true;$('boost').classList.add('on')});
+const lampT=()=>{sub.lamp=!sub.lamp;Snd.get()};tap('shot',()=>{inp.fire=true;shoot()});for(const n of['pointerup','pointercancel','pointerleave'])$('shot').addEventListener(n,()=>{inp.fire=false});tap('grab',grab);tap('sonar',sonar);tap('lamp',lampT);tap('boost',()=>{inp.b=inp.dg=true;$('boost').classList.add('on')});
 for(const n of['pointerup','pointercancel','pointerleave'])$('boost').addEventListener(n,()=>{inp.b=false;$('boost').classList.remove('on')});
-addEventListener('keydown',e=>{key[e.code]=true;if(e.repeat||st!=='dive')return;({Space:shoot,KeyE:grab,KeyQ:sonar,KeyF:lampT,Escape:()=>{st='pause';show()}}[e.code]||(()=>{}))();if(e.code==='Space')e.preventDefault()});addEventListener('keyup',e=>key[e.code]=false);
+addEventListener('keydown',e=>{key[e.code]=true;if(e.repeat||st!=='dive')return;({ShiftLeft:()=>{inp.dg=true},Space:shoot,KeyE:grab,KeyQ:sonar,KeyF:lampT,Escape:()=>{st='pause';show()}}[e.code]||(()=>{}))();if(e.code==='Space')e.preventDefault()});addEventListener('keyup',e=>key[e.code]=false);
 addEventListener('contextmenu',e=>e.preventDefault());for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='dive'){st='pause';show()}});
 $('go').onclick=()=>{Snd.init();Snd.set(sv.snd);if(sv.dives){$('res').textContent='잠수정이 출항 준비를 마쳤습니다.';st='base';show()}else newDive(false)};$('dive').onclick=()=>{Snd.init();Snd.set(sv.snd);newDive()};$('dock').onclick=()=>{Snd.rare();home(false)};
