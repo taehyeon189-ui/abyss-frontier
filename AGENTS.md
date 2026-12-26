@@ -36,3 +36,4 @@
 
 - 2026-12-26 Claude: 1단계 완성, 그래픽과 UI 개편
 - 2026-12-26 ChatGPT: 미술 원본/보류 시안, CLAUDE.md, docs/NEXT_TASK.md·ART_GUIDE.md·PROGRESS.md 추가 (기존 소스와 규칙 유지)
+- 2026-12-27 ChatGPT: 생물 10종 v3 시안, 희귀 생물 디자인, 480m 화면 콘셉트 및 docs/ART_UPDATE_2026-12-27.md 추가 (게임 구현 미변경)
