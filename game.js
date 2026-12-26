@@ -49,6 +49,11 @@ const COL=[[0,'#12c2ce','#0598c6'],[60,'#0aa8cc','#0480b6'],[150,'#0878ac','#075
 const mix=(a,b,k)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*k),css=c=>`rgb(${c.map(v=>v|0)})`;
 const colAt=(d,i)=>{let k=0;while(k<COL.length-2&&d>COL[k+1][0])k++;return mix(COL[k][i+1],COL[k+1][i+1],cl((d-COL[k][0])/(COL[k+1][0]-COL[k][0]),0,1))};
 const depth=()=>Math.max(0,(sub.y-SEA-26)*M);
+// 의뢰는 한 번의 잠수에만 존재한다. 기존 저장 데이터는 그대로 유지.
+let missionRoute='shore',mission=null;
+const missionNear=()=>{const p=Mission.target(mission);return !!(p&&mission.stage==='recover'&&Math.hypot(sub.x-p.x,sub.y-p.y)<=48&&see(p.x,p.y))};
+function missionUI(){const el=$('missionHud');if(!el)return;el.hidden=!mission;if(mission){const line=Mission.status(mission,sub.x,sub.y);if(el.textContent!==line)el.textContent=line;el.classList.toggle('ready',mission.stage==='return')}}
+
 
 function plant(){const r=rng(77);decor=[];const reef=['cA','cB','cC','cD','bA','bB','bC','bD','bE','gA','gB','gC','gD','gE'],rock=['rB','rD','rE','rG','rH','rF'];
   const we=CAVES[2],wx=we.x-we.s*10;let wy=0;for(const p of floors)if(Math.abs(p.x-wx)<110&&Math.abs(p.y-we.y)<170)wy=Math.max(wy,p.y);
@@ -59,6 +64,8 @@ function plant(){const r=rng(77);decor=[];const reef=['cA','cB','cC','cD','bA','
     else if(d>190){const q=DP[r()<.24?6+(r()*4|0):r()*6|0];decor.push({c:q.c,x:p.x-15,y:p.y-q.c.height+4,w:36,h:46,l:q.g&&[46,css(q.g)]})}}}
 
 function newDive(idle){if(!idle)sv.dives++;const T=SUB[tier()];sub={x:shaft(SEA+40),y:SEA+52,vx:0,vy:0,f:1,a:0,o:val('oxy'),p:val('pow'),h:100,lamp:true,T,rx:T.w*.4,ry:T.h*.33,inv:0,max:0};
+  mission=idle?null:Mission.create(missionRoute,{sea:SEA,scale:M,center:shaft,free:(x,y,r)=>freeAt(x,y,Math.max(r,sub.rx+6)),limit:val('hull')});
+  missionUI();
   cr=[];loot=[];air=[];parts=[];photos={};bagv=[];ping=0;whale=null;whaleT=22+rnd()*30;tgt=near=null;
   for(const k in SP){const s=SP[k];for(let i=0;i<s.k;i++){let x,y,n=0;do{y=SEA+(s.d[0]+rnd()*(s.d[1]-s.d[0]))/M;x=30+rnd()*(WW-60)}while(!freeAt(x,y,34)&&++n<400);if(n>=400)continue;const m=s.s[0]+(rnd()*(s.s[1]-s.s[0]+1)|0),L0={x,y,tx:x,ty:y,t:0,ph:rnd()*9};for(let j=0;j<m;j++)cr.push({k,s,L0,x:x+(rnd()-.5)*40,y:y+(rnd()-.5)*30,ox:m<3?j*46:((j%5)-2)*(k==='stripe'?34:27)+(rnd()-.5)*12,oy:m<3?j*16:(((j/5)|0)-(m/10))*(k==='stripe'?26:15)+(j%2)*9+(rnd()-.5)*5,vx:0,vy:0,f:rnd()<.5?1:-1,ph:rnd()*8,lead:j===0,fl:0})}}
   const pick=(a,b)=>{const q=floors.filter(p=>(p.y-SEA)*M>a&&(p.y-SEA)*M<b&&!loot.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<70));return q[rnd()*q.length|0]};
@@ -77,7 +84,7 @@ function see(x,y){const n=Math.ceil(Math.hypot(x-sub.x,y-sub.y)/7);for(let i=2;i
 const inCone=(x,y)=>{if(!sub.lamp||sub.p<=0)return false;const X=x-sub.x,Y=y-sub.y,d=Math.hypot(X,Y);let a=Math.atan2(Y,X)-sub.a;a=Math.atan2(Math.sin(a),Math.cos(a));return d<val('lamp')+30&&Math.abs(a)<.5};
 function findT(){tgt=null;let b=1e9;for(const c of cr){const d=Math.hypot(c.x-sub.x,c.y-sub.y);if(d>230||Math.abs(c.x-cam.x-W/2)>W/2-8||Math.abs(c.y-cam.y-H/2)>H/2-8)continue;const v=d+(sv.dex[c.k]?70:0)+(photos[c.k]?160:0);if(v<b&&see(c.x,c.y)){b=v;tgt={c,k:c.k,d,x:c.x,y:c.y}}}
   if(whale&&!photos.whale&&whale.sx>-200&&whale.sx<W-90)tgt={k:'whale',d:90,wh:1};
-  near=null;b=52+sub.rx*.6;for(const o of loot){const d=Math.hypot(o.x-sub.x,o.y-sub.y);if(d<b){b=d;near=o}}$('grab').classList.toggle('hot',!!near);$('shot').classList.toggle('hot',!!tgt)}
+  near=null;b=52+sub.rx*.6;for(const o of loot){const d=Math.hypot(o.x-sub.x,o.y-sub.y);if(d<b){b=d;near=o}}$('grab').classList.toggle('hot',!!near||missionNear());$('shot').classList.toggle('hot',!!tgt)}
 let shotT=0;
 function shoot(){if(st!=='dive'||shotT>0)return;shotT=.7;Snd.shutter();const F0=$('flash');F0.style.transition='none';F0.style.opacity=.75;setTimeout(()=>{F0.style.transition='opacity .35s';F0.style.opacity=0},40);
   if(!tgt){say('찍을 생물이 가까이 없습니다',1.6);return}
@@ -87,15 +94,19 @@ function shoot(){if(st!=='dive'||shotT>0)return;shotT=.7;Snd.shutter();const F0=
   const c=$('card');c.textContent='';c.append(thumb(k));const b=document.createElement('b');b.textContent=s.n;c.append(b,`${GR[s.g]}  ${stars(n)}`);c.hidden=false;cardT=2.6;
   if(neu){Snd.rare();say('새로운 생물 발견: '+s.n);save()}else if(n<=old)say('이미 찍은 사진이 더 좋습니다',1.6);
   if(sv.tut<3){sv.tut=3;setTimeout(()=>say('빛나는 물건 가까이에서 채집을 누르세요'),2600)}}
-function grab(){if(st!=='dive')return;if(!near){Snd.no();say('가까이에 채집할 것이 없습니다',1.5);return}const o=near;
+function grab(){if(st!=='dive')return;
+  if(missionNear()&&Mission.mark(mission,'grab',sub.x,sub.y)){Snd.rare();say('잔해 회수 완료! 기지에 돌아가면 +'+mission.reward,3);missionUI();return}
+  if(!near){Snd.no();say('가까이에 채집할 것이 없습니다',1.5);return}const o=near;
   if(o.k==='core'){loot=loot.filter(q=>q!==o);st='end';Snd.rare();Snd.whale();sv.end=true;sv.money+=1000;sv.best=Math.max(sv.best,sub.max);save();$('endt').textContent=`유적 한가운데 잠든 장치가 깨어나, 더 아래를 가리키는 빛을 쏘았다. 신호는 이곳에서 오는 것이 아니었다. ${sv.dives}번째 잠수 만에 첫 탐사 지역을 끝냈습니다. 연구비 1,000을 받았습니다.`;show();return}
   if(bagv.length>=val('bag')){Snd.no();say('적재함이 가득 찼습니다. 기지로 복귀하세요');return}
   loot=loot.filter(q=>q!==o);bagv.push(o.k);o.k==='signal'||o.k==='chest'?Snd.rare():Snd.get();say(`${LT[o.k].n} 획득  +${LT[o.k].v}`,1.8);for(let i=0;i<14;i++)parts.push({x:o.x,y:o.y,vx:(rnd()-.5)*70,vy:(rnd()-.5)*70,l:.7,c:'#ffe9a0'});near=null}
-function sonar(){if(st!=='dive'||ping>2.6)return;if(sub.p<5){Snd.no();say('전력이 부족합니다',1.5);return}sub.p-=5;ping=5;Snd.ping();sub.px=sub.x;sub.py=sub.y;Snd.echo&&loot.filter(o=>Math.hypot(o.x-sub.x,o.y-sub.y)<520).slice(0,5).forEach((o,i)=>Snd.echo(4+i))}
+function sonar(){if(st!=='dive'||ping>2.6)return;if(sub.p<5){Snd.no();say('전력이 부족합니다',1.5);return}sub.p-=5;ping=5;Snd.ping();sub.px=sub.x;sub.py=sub.y;Snd.echo&&loot.filter(o=>Math.hypot(o.x-sub.x,o.y-sub.y)<520).slice(0,5).forEach((o,i)=>Snd.echo(4+i));
+  const target=Mission.target(mission);
+  if(target&&Mission.mark(mission,'sonar',sub.x,sub.y,see(target.x,target.y))){Snd.rare();say('신호 분석 완료! 잔해 위치를 찾았습니다',2.8);missionUI()}}
 function hurt(n,m){if(sub.inv>0)return;sub.h-=n;sub.inv=.9;shake=6;Snd.hit();if(m)say(m,2);for(let i=0;i<10;i++)parts.push({x:sub.x+(rnd()-.5)*40,y:sub.y,vx:(rnd()-.5)*50,vy:-20-rnd()*40,l:1.2,b:1})}
-function home(res){const lost=res?Math.floor(bagv.length/2):0;let keep=bagv.slice();for(let i=0;i<lost;i++)keep.splice(rnd()*keep.length|0,1);
-  let lv=0,pv=0,cnt=Object.keys(photos).length;for(const k of keep)lv+=LT[k].v;for(const k in photos)pv+=Math.round(SP[k].p*[0,1,1.5,2][photos[k]]);sv.money+=lv+pv;sv.best=Math.max(sv.best,sub.max);save();
-  $('res').textContent=(res?`구조대가 잠수정을 끌어올렸습니다. 발견물 ${lost}개를 잃었습니다. `:`무사히 복귀했습니다. `)+`최대 수심 ${sub.max|0}m, 발견물 ${keep.length}개 판매 +${lv}, 사진 ${cnt}종 연구비 +${pv}`;st='base';newDive(true);show()}
+function home(res){const missionPay=Mission.settle(mission,res),lost=res?Math.floor(bagv.length/2):0;let keep=bagv.slice();for(let i=0;i<lost;i++)keep.splice(rnd()*keep.length|0,1);
+  let lv=0,pv=0,cnt=Object.keys(photos).length;for(const k of keep)lv+=LT[k].v;for(const k in photos)pv+=Math.round(SP[k].p*[0,1,1.5,2][photos[k]]);sv.money+=lv+pv+missionPay;sv.best=Math.max(sv.best,sub.max);save();
+  $('res').textContent=(res?`구조대가 잠수정을 끌어올렸습니다. 발견물 ${lost}개를 잃었습니다. `:`무사히 복귀했습니다. `)+`최대 수심 ${sub.max|0}m, 발견물 ${keep.length}개 판매 +${lv}, 사진 ${cnt}종 연구비 +${pv}`+(missionPay?' · 의뢰 완료 +'+missionPay:mission?' · 의뢰 보상 없음':'');st='base';newDive(true);show()}
 
 const inp={x:0,y:0,b:false},key={};let sid=null,so;
 function moveCr(dt,s,bo){
@@ -130,7 +141,7 @@ function tickDive(dt){const s=sub,d=depth();s.max=Math.max(s.max,d);
   if(whale){whale.t+=dt;whale.sx+=whale.v*dt;whale.ph+=dt*2.6;if(whale.sx>W+60)whale=null}
   else if(d>270){whaleT-=dt;if(whaleT<0&&whaleT>-1){whaleT=-9;if(rnd()<.8||!sv.dex.whale){whale={sx:-340,y:H*.16,v:21,t:0,ph:0};Snd.whale();say(sv.calm?'멀리서 불빛이 지나간다':'무언가 커다란 것이 지나간다. 촬영해 보세요',4)}}}
   for(const p of parts){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.b){p.x+=Math.sin(p.y*.15)*.3;if(p.y<SEA)p.l=0}}parts=parts.filter(p=>p.l>0);
-  ping-=dt;findT();Snd.tick(d,sp,!!whale);
+  ping-=dt;findT();missionUI();Snd.tick(d,sp,!!whale);
   if(sv.tut===1&&tgt&&d>8){sv.tut=2;say('노란 표시가 뜬 생물은 촬영할 수 있습니다')}
   $('dock').hidden=!(d<14&&s.max>18);
   // 카메라
@@ -184,12 +195,17 @@ function draw(){const cx=Math.round(cam.x+(shake>0?(rnd()-.5)*shake:0)),cy=Math.
     for(const o of loot)if(o.k!=='core'&&vis(o.x-10,o.y-10,20,20)){const q=(t*1.1+o.ph)%3;if(q<.4){const x=o.x-cx+4|0,y=o.y-cy-6|0,r=q<.13||q>.27?1:3;ctx.fillStyle='#fffbe0';ctx.fillRect(x-r,y,r*2+1,1);ctx.fillRect(x,y-r,1,r*2+1)}}
     const br=(x,y,a,b,c)=>{x|=0;y|=0;ctx.fillStyle=c;for(const[i,j]of[[-1,-1],[1,-1],[-1,1],[1,1]]){ctx.fillRect(i<0?x-a:x+a-6,j<0?y-b:y+b,7,1);ctx.fillRect(i<0?x-a:x+a,j<0?y-b:y+b-5,1,6)}};
     if(tgt){if(tgt.wh)br(whale.sx+(sv.calm?66:165),whale.y+(sv.calm?26:60),sv.calm?64:150,sv.calm?28:54,'#ffc84a');else{const i=F[tgt.k][0];br(tgt.c.x-cx,tgt.c.y-cy,i.width/2+5|0,i.height/2+4|0,photos[tgt.k]?'#8fb6c4':'#ffc84a')}}
-    if(near)br(near.x-cx,near.y-cy,near.k==='core'?26:16,near.k==='core'?26:15,'#8df5d8')}
+    if(near)br(near.x-cx,near.y-cy,near.k==='core'?26:16,near.k==='core'?26:15,'#8df5d8');
+    const mt=Mission.target(mission);
+    if(mt&&vis(mt.x-20,mt.y-20,40,40)&&see(mt.x,mt.y)){const x=mt.x-cx,y=mt.y-cy,color=mission.stage==='scan'?'#ffd16c':'#8df5d8';br(x,y,18,18,color);ctx.strokeStyle=color;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(x,y,8+(t*12)%14,0,TAU);ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=color;ctx.fillRect(x-2,y-2,4,4)}
+}
 }
 
 const show=()=>{$('hud').hidden=!(st==='dive');$('title').hidden=!(st==='title'||st==='load');$('base').hidden=st!=='base';$('pz').hidden=st!=='pause';$('end').hidden=st!=='end';if(st==='base')drawBase();if(st!=='dive'){inp.x=inp.y=0;inp.b=false;sid=null;$('stick').hidden=true;Snd.tick(0,-1,false)}
   $('snd').textContent='소리: '+(sv.snd?'켜짐':'꺼짐');$('calm').textContent='거대 생물: '+(sv.calm?'작고 멀게':'원래 크기')};
-let tab='ups';function drawBase(){$('cash').textContent=sv.money.toLocaleString();$('sn').textContent=`잠수정 ${tier()+1}호`;$('info').textContent=`최고 ${sv.best|0}m`;const nx=lvs()<5?5:lvs()<11?11:0;$('nx').textContent=nx?`다음 잠수정까지 강화 ${nx-lvs()}번`:'최종 잠수정';$('nb').style.width=(nx===5?lvs()/5:nx?(lvs()-5)/6:1)*100+'%';
+let tab='ups';function drawBase(){
+  for(const k of ['shore','deep']){const b=$('route-'+k);b.classList.toggle('chosen',missionRoute===k);b.setAttribute('aria-pressed',String(missionRoute===k))}
+$('cash').textContent=sv.money.toLocaleString();$('sn').textContent=`잠수정 ${tier()+1}호`;$('info').textContent=`최고 ${sv.best|0}m`;const nx=lvs()<5?5:lvs()<11?11:0;$('nx').textContent=nx?`다음 잠수정까지 강화 ${nx-lvs()}번`:'최종 잠수정';$('nb').style.width=(nx===5?lvs()/5:nx?(lvs()-5)/6:1)*100+'%';
   $('ups').hidden=tab!=='ups';$('dex').hidden=tab!=='dex';$('t1').classList.toggle('sel',tab==='ups');$('t2').classList.toggle('sel',tab==='dex');
   const u=$('ups'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};u.textContent='';
   for(const k in UP){const q=UP[k],n=sv.lv[k],d=el('div','up'),ic=el('i','ic');ic.style.backgroundImage=`var(--i-${k==='lamp'?'lamp':k})`;const pip=el('span','pip');for(let i=0;i<4;i++)pip.append(el('s',i<=n?'f':''));
@@ -212,6 +228,7 @@ for(const n of['pointerup','pointercancel','pointerleave'])$('boost').addEventLi
 addEventListener('keydown',e=>{key[e.code]=true;if(e.repeat||st!=='dive')return;({Space:shoot,KeyE:grab,KeyQ:sonar,KeyF:lampT,Escape:()=>{st='pause';show()}}[e.code]||(()=>{}))();if(e.code==='Space')e.preventDefault()});addEventListener('keyup',e=>key[e.code]=false);
 addEventListener('contextmenu',e=>e.preventDefault());for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='dive'){st='pause';show()}});
+for(const k of ['shore','deep'])$('route-'+k).onclick=()=>{missionRoute=k;drawBase()};
 $('go').onclick=()=>{Snd.init();Snd.set(sv.snd);if(sv.dives){$('res').textContent='잠수정이 출항 준비를 마쳤습니다.';st='base';show()}else newDive(false)};$('dive').onclick=()=>{Snd.init();Snd.set(sv.snd);newDive()};$('dock').onclick=()=>{Snd.rare();home(false)};
 $('pause').onclick=()=>{st='pause';show()};$('cont').onclick=()=>{st='dive';show()};$('quit').onclick=()=>home(true);$('t1').onclick=()=>{tab='ups';drawBase()};$('t2').onclick=()=>{tab='dex';drawBase()};$('endb').onclick=()=>home(false);
 $('snd').onclick=()=>{sv.snd=!sv.snd;Snd.set(sv.snd);save();show()};$('calm').onclick=()=>{sv.calm=!sv.calm;save();show()};
@@ -223,3 +240,4 @@ addEventListener('resize',fit);
   dressUI();F=fishes();for(const k in F)F[k].r=F[k].map(flip);L=loots();WR=wreck();RU=ruin();DP=deep(rng(5));
   await buildWorld(p=>{$('load').firstChild.style.width=p*100+'%'});plant();bgT=[bgTile(3,7,true),bgTile(8,6,true)];
   newDive(true);st='title';$('load').hidden=true;$('go').hidden=false;$('go').textContent=sv.dives?'이어서 하기':'탐사 시작';show();requestAnimationFrame(loop)})().catch(e=>{console.error(e);$('load').replaceWith('불러오지 못했습니다. 페이지를 새로 고쳐 주세요.')});
+
