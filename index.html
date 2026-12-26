@@ -6,95 +6,95 @@
 <meta name="claude:search" content="노란 잠수정을 몰고 심해로 내려가 작살로 생물을 사냥하고 유물을 모아 연구기지로 돌아오는 가로 화면 픽셀 아트 탐사 게임. 반격하는 생물을 피하며 산소와 전력을 관리하고 잠수정을 3호까지 강화한다. 생물 10종 도감, 손전등 조명, 소나가 있다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <style>
-@font-face{font-family:G;src:url(Galmuri11.woff2);font-display:swap}
-@font-face{font-family:G;font-weight:700;src:url(Galmuri11-Bold.woff2);font-display:swap}
-:root{color-scheme:dark;--p:#0e2a44;--p2:#163c5c;--l:#e9f6ef;--m:#9cc6d2;--y:#ffc84a;--k:#081827;--r:#ff8064}
+@font-face{font-family:P;font-weight:500;src:url(Pretendard-Medium.woff2);font-display:swap}
+@font-face{font-family:P;font-weight:800;src:url(Pretendard-ExtraBold.woff2);font-display:swap}
+:root{color-scheme:dark;--pn:#0b2136e0;--p2:#17395480;--ln:#ffffff1f;--l:#f2f8f8;--m:#a9c4d0;--y:#ffc84a;--k:#081827;--t:#5fe0d6;--r:#ff7a5c}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#06121f;color:var(--l);font:14px/1.5 G,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+html,body{height:100%;overflow:hidden;background:#06121f;color:var(--l);font:500 14px/1.45 P,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-font-smoothing:antialiased}
 #app{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
 canvas#c{display:block;image-rendering:pixelated;touch-action:none}
-button{font:700 14px/1.2 G,sans-serif;color:#3a2004;border:8px solid;border-image:var(--bY) 4 fill/8px;padding:3px 12px 7px;min-height:46px;background:none;cursor:pointer;touch-action:manipulation;image-rendering:pixelated}
-button:active{border-image-source:var(--bYd);padding:5px 12px 5px}button.s,button:disabled{border-image-source:var(--bS);color:var(--l)}button.s:active{border-image-source:var(--bSd)}button:disabled{color:#93a4ae}
-.pl{border:12px solid;border-image:var(--plate) 6 fill/12px;image-rendering:pixelated}
-.ic{display:block;width:36px;height:36px;background:center/36px 36px no-repeat;image-rendering:pixelated}
-button:focus-visible{outline:2px solid #fff}
+canvas#u{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+button{font:800 15px/1.2 P,sans-serif;color:#2b1a02;background:var(--y);border:0;border-radius:12px;padding:0 18px;min-height:46px;cursor:pointer;touch-action:manipulation;transition:transform .08s}
+button:active{transform:scale(.96)}button.s{background:#ffffff1c;color:var(--l)}button:disabled{background:#ffffff14;color:#8fabb8}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pl{background:var(--pn);border:1px solid var(--ln);border-radius:16px}
+.ic{display:block;width:26px;height:26px}.ic svg{display:block;width:100%;height:100%}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="app">
 <canvas id="c"></canvas>
+<canvas id="u"></canvas>
 <style>
 #hud{position:absolute;inset:0;pointer-events:none}
-#bars{position:absolute;left:10px;top:8px;display:grid;grid-template-columns:18px 118px;gap:4px 6px;align-items:center}
-#bars .ic{width:18px;height:18px;background-size:18px}
-#bars i.g{display:block;height:12px;background:#050c15;box-shadow:inset 0 2px 0 #02060b,0 2px 0 #39424d;padding:2px}
-#bars b{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,#0000 0 8px,#050c15 8px 10px),linear-gradient(var(--a) 0 3px,var(--c) 3px)}
-#bars .low{animation:bl .5s steps(2) infinite}@keyframes bl{50%{background:#7a1f16}}
-#dg{position:absolute;left:20px;top:104px;bottom:18px;width:10px;background:#050c15;border:2px solid #39424d;border-radius:0}
-#dg u{position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(#7f8d9888 0 2px,#0000 2px 12.5%)}
-#dgl{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,#c0402c 0 4px,#6b1a14 4px 8px)}
-#dgm{position:absolute;left:-5px;width:16px;height:6px;margin-top:-3px;background:var(--y);box-shadow:0 0 0 2px var(--k)}
-#dep{position:absolute;left:50%;top:6px;transform:translateX(-50%);text-align:center;min-width:142px;line-height:1.15;border-width:10px;border-image-width:10px}
-#dm{font-size:20px;font-weight:700;color:var(--y)}#dep small{display:block;font-size:12px;color:var(--m);white-space:nowrap}
-#cnt{position:absolute;right:66px;top:8px;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;border-width:10px;border-image-width:10px;white-space:nowrap}#cnt .ic{width:18px;height:18px;background-size:18px}#cnt span+.ic{margin-left:8px}
-#pause{position:absolute;right:10px;top:7px;width:48px;height:46px;padding:0;pointer-events:auto;border-image-source:var(--bS)}#pause i{width:27px;height:27px;background-size:27px;margin:0 auto}
-#msg{position:absolute;left:50%;top:76px;transform:translateX(-50%);max-width:62%;text-align:center;font-size:14px;transition:opacity .3s;opacity:0;background:#081827d9;padding:6px 16px 7px;box-shadow:-4px 0 0 var(--y),4px 0 0 var(--y)}
-#act{position:absolute;right:0;bottom:0;width:250px;height:200px}
-#act button{position:absolute;width:68px;height:68px;border:0;border-image:none;padding:0 0 3px;background:var(--kn) center/100% 100% no-repeat;color:var(--l);font-size:11px;line-height:1;pointer-events:auto;touch-action:none;text-shadow:0 1px 0 var(--k),1px 0 0 var(--k),-1px 0 0 var(--k),0 -1px 0 var(--k);opacity:.94}
-#act .ic{width:36px;height:36px;margin:0 auto -4px}
-#act button.on,#act button:active{background-image:var(--knOn)}#act button.hot{background-image:var(--knHot)}
-#act #shot{right:12px;bottom:12px;width:84px;height:84px;background-image:var(--knBig)}#act #shot.hot{background-image:var(--knBigHot)}#shot .ic{width:54px!important;height:54px!important;background-size:54px;margin-bottom:-9px!important}
-#grab{right:104px;bottom:10px}#sonar{right:92px;bottom:84px}#lamp{right:18px;bottom:102px}#boost{right:178px;bottom:26px}
-#stick{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;background:#08182766;box-shadow:inset 0 0 0 3px #7f8d98,0 0 0 2px var(--k)}
-#stick i{position:absolute;left:32px;top:32px;width:48px;height:48px;background:var(--ball) center/48px no-repeat;image-rendering:pixelated}
-#dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:auto;padding-inline:22px}
-#card{position:absolute;left:44px;top:104px;background:#f4f1e2;color:#17293a;padding:7px 7px 6px;width:138px;transform:rotate(-3deg);box-shadow:4px 4px 0 #06121f88;font-size:12px;line-height:1.35}
-#card canvas{display:block;width:124px;height:74px;image-rendering:pixelated;margin-bottom:5px}#card b{display:block;font-size:13px}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#bars{position:absolute;left:12px;top:10px;display:grid;grid-template-columns:16px 124px;gap:7px 8px;align-items:center;padding:10px 12px}
+#bars .ic{width:16px;height:16px}
+#bars i.g{display:block;height:8px;border-radius:4px;background:#ffffff24;overflow:hidden}
+#bars b{display:block;height:100%;width:100%;border-radius:4px;background:var(--c)}
+#bars .low{animation:bl .5s infinite alternate}@keyframes bl{to{background:#ff4b33}}
+#dg{position:absolute;left:22px;top:104px;bottom:20px;width:6px;border-radius:3px;background:#0b2136b0}
+#dgl{position:absolute;left:0;right:0;bottom:0;background:#ff5a40;opacity:.75;border-radius:0 0 3px 3px}
+#dgm{position:absolute;left:-4px;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--y);border:3px solid var(--k)}
+#dep{position:absolute;left:50%;top:10px;transform:translateX(-50%);text-align:center;min-width:128px;padding:5px 16px 7px;line-height:1.2}
+#dm{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums}#dep small{display:block;font-size:12px;color:var(--m);white-space:nowrap}
+#cnt{position:absolute;right:68px;top:10px;height:46px;padding:0 14px;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}#cnt .ic{width:19px;height:19px;color:var(--y)}#cnt span+.ic{margin-left:10px;color:var(--t)}
+#pause{position:absolute;right:12px;top:10px;width:46px;height:46px;padding:0;pointer-events:auto;background:var(--pn);border:1px solid var(--ln);border-radius:16px;color:var(--l)}#pause .ic{margin:0 auto;width:22px;height:22px}
+#msg{position:absolute;left:50%;top:80px;transform:translateX(-50%);max-width:60%;text-align:center;transition:opacity .3s;opacity:0;background:var(--pn);border-radius:20px;padding:8px 18px;word-break:keep-all}
+#act{position:absolute;right:0;bottom:0;width:260px;height:200px}
+#act button{position:absolute;width:64px;height:64px;border-radius:50%;padding:0;background:#0b2136c4;border:2px solid #ffffff4d;color:var(--l);font-size:12px;font-weight:500;line-height:1;pointer-events:auto;touch-action:none}
+#act .ic{width:26px;height:26px;margin:0 auto 3px}
+#act button.on{border-color:var(--t);color:var(--t)}#act button:active{background:#1d5a70e6}#act button.hot{background:var(--y);border-color:#ffe7ab;color:#2b1a02;font-weight:800}
+#act #shot{right:14px;bottom:14px;width:84px;height:84px;font-size:13px}#shot .ic{width:36px!important;height:36px!important}
+#grab{right:108px;bottom:12px}#sonar{right:96px;bottom:86px}#lamp{right:20px;bottom:108px}#boost{right:182px;bottom:28px}
+#stick{position:absolute;width:116px;height:116px;margin:-58px;border-radius:50%;background:#0b213670;border:2px solid #ffffff40}
+#stick i{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#f2f8f8d9}
+#dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:auto;min-height:50px;padding:0 26px;border-radius:25px;white-space:nowrap}#dock:active{transform:translateX(-50%) scale(.96)}
+#card{position:absolute;left:44px;top:108px;width:142px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:7px 7px 9px;font-size:12px;color:var(--y);line-height:1.4}
+#card canvas{display:block;width:100%;height:auto;border-radius:9px;image-rendering:pixelated;margin-bottom:6px}#card b{display:block;font-size:14px;font-weight:800;color:var(--l)}
 </style>
 <div id="hud" hidden>
-  <div id="bars"><i class="ic" role="img" aria-label="산소" style="background-image:var(--i-oxy)"></i><i class="g" style="--c:#2fa9b8;--a:#a5f4e6"><b id="o2"></b></i><i class="ic" role="img" aria-label="전력" style="background-image:var(--i-pow)"></i><i class="g" style="--c:#e09a20;--a:#ffe59a"><b id="pw"></b></i><i class="ic" role="img" aria-label="선체" style="background-image:var(--i-hull)"></i><i class="g" style="--c:#d9543c;--a:#ffb39c"><b id="hp"></b></i></div>
-  <div id="dg"><u></u><div id="dgl"></div><div id="dgm"></div></div>
+  <div id="bars" class="pl"><i class="ic" role="img" aria-label="산소" data-i="oxy" style="color:#5fe0d6"></i><i class="g" style="--c:#5fe0d6"><b id="o2"></b></i><i class="ic" role="img" aria-label="전력" data-i="pow" style="color:#ffc84a"></i><i class="g" style="--c:#ffc84a"><b id="pw"></b></i><i class="ic" role="img" aria-label="선체" data-i="hull" style="color:#ff7a5c"></i><i class="g" style="--c:#ff7a5c"><b id="hp"></b></i></div>
+  <div id="dg"><div id="dgl"></div><div id="dgm"></div></div>
   <div id="dep" class="pl"><span id="dm">0m</span><small id="dz"></small></div>
-  <div id="cnt" class="pl"><i class="ic" role="img" aria-label="적재" style="background-image:var(--i-bag)"></i><span id="bn"></span><i class="ic" role="img" aria-label="사냥" style="background-image:var(--i-gun)"></i><span id="pn"></span></div>
-  <button id="pause" aria-label="일시정지"><i class="ic" style="background-image:var(--i-pause)"></i></button>
+  <div id="cnt" class="pl"><i class="ic" role="img" aria-label="적재" data-i="bag"></i><span id="bn"></span><i class="ic" role="img" aria-label="사냥" data-i="gun"></i><span id="pn"></span></div>
+  <button id="pause" aria-label="일시정지"><i class="ic" data-i="pause"></i></button>
   <div id="msg" role="status"></div>
   <div id="card" hidden></div>
   <div id="stick" hidden><i></i></div>
-  <div id="act"><button id="boost"><i class="ic" style="background-image:var(--i-boost)"></i>가속</button><button id="lamp"><i class="ic" style="background-image:var(--i-lamp)"></i>조명</button><button id="sonar"><i class="ic" style="background-image:var(--i-sonar)"></i>소나</button><button id="grab"><i class="ic" style="background-image:var(--i-claw)"></i>채집</button><button id="shot"><i class="ic" style="background-image:var(--i-gun)"></i>작살</button></div>
+  <div id="act"><button id="boost"><i class="ic" data-i="boost"></i>가속</button><button id="lamp"><i class="ic" data-i="lamp"></i>조명</button><button id="sonar"><i class="ic" data-i="sonar"></i>소나</button><button id="grab"><i class="ic" data-i="claw"></i>채집</button><button id="shot"><i class="ic" data-i="gun"></i>작살</button></div>
   <button id="dock" hidden>기지로 복귀</button>
 </div>
-<div id="flash"></div>
 <style>
 .pan{position:absolute;inset:0}
-#title{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 38px;gap:12px}
-#title h1{font-size:52px;line-height:1;color:#ffe59a;text-shadow:0 3px 0 #c98417,0 6px 0 #5a3206,3px 6px 0 var(--k),-3px 6px 0 var(--k),0 9px 0 var(--k)}#title p{font-size:14px;text-shadow:0 1px 0 var(--k),1px 0 0 var(--k),-1px 0 0 var(--k),0 -1px 0 var(--k)}
-#title button{font-size:18px;min-width:190px;min-height:56px}
-#load{width:210px;height:16px;background:#081827;border:3px solid #39424d}#load i{display:block;height:100%;width:0;background:var(--y)}
-#base{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
-#bl{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 10px 12px 14px}
-#ship{border-width:10px;border-image-width:10px;font-size:12px;line-height:1.4;color:var(--m)}#sn{font-size:16px;font-weight:700;color:var(--y)}#ship span{display:inline-block}#info{float:right}#nx{width:100%}#ng{height:8px;background:#050c15;margin-top:5px;padding:2px}#nb{display:block;height:100%;background:var(--y)}
-#dive{font-size:18px;min-height:56px}
-#br{margin:8px 8px 8px 0;display:flex;flex-direction:column;min-height:0;border-image-source:var(--plateY)}
-#tabs{display:flex;gap:4px;align-items:center;margin-bottom:6px}#tabs button{min-height:44px;padding:0 10px 5px;border-image-source:var(--bS);color:var(--m)}#tabs button.sel{border-image-source:var(--bY);color:#3a2004}
-#money{margin-left:auto;display:flex;align-items:center;gap:5px;font-weight:700;font-size:17px;color:var(--y)}#money .ic{width:27px;height:27px;background-size:27px}
-#res{font-size:12px;color:var(--l);background:#0f3247;padding:4px 9px 5px;margin-bottom:6px;box-shadow:inset 4px 0 0 var(--y)}#res:empty{display:none}
-#list{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
-#ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.up{min-height:0;border:8px solid;border-image:var(--slot) 5 fill/10px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:6px;align-items:center;font-size:13px;line-height:1.25}.up .ic{grid-row:1/4}.up b{grid-column:2}.up .pip{grid-column:2;display:flex;gap:3px;margin:2px 0}.up s{width:12px;height:6px;background:#050c15;box-shadow:inset 0 0 0 1px #39424d}.up s.f{background:var(--y);box-shadow:inset 0 -2px 0 #c98417}.up small{grid-column:2;font-size:11px;color:var(--m);white-space:nowrap}.up button{grid-column:3;grid-row:1/4;min-width:56px;padding:0 4px 5px;font-size:13px;min-height:44px}
-#dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.dx{border:6px solid;border-image:var(--slot) 5 fill/9px;text-align:center;font-size:11px;line-height:1.35}.dx canvas{width:100%;height:48px;object-fit:cover;image-rendering:pixelated;display:block;margin-bottom:3px}.dx em{font-style:normal;color:var(--y);display:block}
-#pz,#end{background:#06121fc0;display:grid;place-items:center}.box{display:grid;gap:8px;justify-items:center;text-align:center;border-image-source:var(--plateY)!important;padding:6px 14px;max-width:480px}.box button{min-width:230px}.box b,.box h2{font-size:18px;color:var(--y)}
-@media (max-height:340px){.x{display:none}}
+#title{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 44px;gap:14px}
+#title h1{font-size:54px;font-weight:800;line-height:.98;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px #04304a99}#title p{font-size:16px;text-shadow:0 1px 8px #04304acc}
+#title button{font-size:18px;min-width:180px;min-height:54px;border-radius:27px}
+#load{width:210px;height:8px;border-radius:4px;background:#081827a0;overflow:hidden}#load i{display:block;height:100%;width:0;border-radius:4px;background:var(--y)}
+#base{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+#bl{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 12px 12px 14px}
+#ship{padding:11px 14px 13px;font-size:13px;color:var(--m)}#sn{font-size:18px;font-weight:800;color:var(--l)}#ship span{display:inline-block}#info{float:right;margin-top:4px}#nx{width:100%}#ng{height:6px;border-radius:3px;background:#ffffff24;margin-top:7px;overflow:hidden}#nb{display:block;height:100%;border-radius:3px;background:var(--y)}
+#dive{font-size:18px;min-height:56px;border-radius:16px}
+#br{margin:10px 12px 12px 0;padding:10px 12px;display:flex;flex-direction:column;min-height:0;background:#0b2136f0}
+#tabs{display:flex;align-items:center;gap:4px;margin-bottom:8px}#tabs button{min-height:44px;padding:0 14px;background:none;color:var(--m)}#tabs button.sel{background:#ffffff1c;color:var(--l)}
+#money{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px;color:var(--y);font-variant-numeric:tabular-nums}
+#res{font-size:13px;color:var(--l);background:#5fe0d61f;border-radius:10px;padding:6px 12px;margin-bottom:8px;word-break:keep-all}#res:empty{display:none}
+#list{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;scrollbar-width:none}#list::-webkit-scrollbar{display:none}
+#ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.up{background:var(--p2);border-radius:12px;padding:8px 8px 8px 10px;display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:9px;align-items:center;font-size:14px;line-height:1.25}.up .ic{grid-row:1/4;color:var(--t)}.up b{grid-column:2;font-weight:800;white-space:nowrap}.up .pip{grid-column:2;grid-row:3;display:flex;gap:3px;margin-top:4px}.up s{flex:1;max-width:18px;height:4px;border-radius:2px;background:#ffffff24}.up s.f{background:var(--y)}.up small{grid-column:2;grid-row:2;font-size:12px;color:var(--m);white-space:nowrap}.up button{grid-column:3;grid-row:1/4;min-width:58px;min-height:44px;padding:0 8px;font-size:15px;border-radius:10px;font-variant-numeric:tabular-nums}
+#dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.dx{background:var(--p2);border-radius:12px;padding:5px 5px 8px;text-align:center;font-size:12px;line-height:1.35;white-space:nowrap}.dx canvas,.dx .q{width:100%;height:50px;border-radius:8px;display:block;margin-bottom:5px}.dx canvas{object-fit:cover;image-rendering:pixelated}.dx .q{background:#ffffff0f;color:#7d9cab;font-size:22px;font-weight:800;line-height:50px}.dx em{font-style:normal;color:var(--y);display:block}
+#pz,#end{background:#06121fb0;display:grid;place-items:center}.box{display:grid;gap:9px;justify-items:center;text-align:center;padding:18px 22px 20px;max-width:460px;background:#0b2136f5;border-radius:22px;word-break:keep-all}.box button{min-width:250px}.box b,.box h2{font-size:20px;font-weight:800}
+@media (max-height:350px){.box{padding:12px 20px 14px;gap:7px}#res{padding:4px 10px;margin-bottom:6px}#tabs{margin-bottom:5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <section id="title" class="pan"><h1>ABYSS<br>FRONTIER</h1><p>바다 밑 600m에서 정체불명의 신호가 잡혔다.</p><div id="load"><i></i></div><button id="go" hidden>탐사 시작</button></section>
 <section id="base" class="pan" hidden><div id="bl"><div id="ship" class="pl"><span id="sn"></span><span id="info"></span><span id="nx"></span><div id="ng"><i id="nb"></i></div></div><button id="dive">잠수하기</button></div>
-<div id="br" class="pl"><div id="tabs"><button id="t1">강화</button><button id="t2">도감</button><div id="money"><i class="ic" style="background-image:var(--i-coin)"></i><span id="cash"></span></div></div><div id="res"></div><div id="list"><div id="ups"></div><div id="dex"></div></div></div></section>
+<div id="br" class="pl"><div id="tabs"><button id="t1">강화</button><button id="t2">도감</button><div id="money"><i class="ic" data-i="coin"></i><span id="cash"></span></div></div><div id="res"></div><div id="list"><div id="ups"></div><div id="dex"></div></div></div></section>
 <section id="pz" class="pan" hidden><div class="pl box"><b>일시정지</b><button id="cont">계속하기</button><button id="snd" class="s"></button><button id="calm" class="s"></button><button id="quit" class="s">구조 요청 (보수 절반 잃음)</button></div></section>
 <section id="end" class="pan" hidden><div class="pl box"><h2>신호의 근원을 찾았다</h2><p id="endt"></p><button id="endb">기지로 돌아가기</button></div></section>
 </div>
 <script src="art.js"></script>
+<script src="ui.js"></script>
 <script src="world.js"></script>
 <script src="sound.js"></script>
 <script src="game.js"></script>

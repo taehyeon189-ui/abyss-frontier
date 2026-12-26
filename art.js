@@ -113,37 +113,3 @@ function base(n){const s=new Spr(230,120),m=ramp('#2a2f3a','#454c58','#6b7480','
   if(n>0){box(86,56,30,20,m);s.ell(101,56,15,8,m)}if(n>2){box(122,40,44,36,w);box(118,36,52,5,y);for(const x of[128,144])for(const Y of[45,59])box(x,Y,12,8,g)}if(n>5){box(30,24,36,20,w);box(26,20,44,5,y);box(36,29,24,8,g)}
   if(n>8){s.ell(196,58,18,18,g);s.ell(196,58,18,18,g,{a:255});box(178,66,36,10,m)}else{box(184,60,20,16,m)}
   const ax=n>5?48:62;s.line(ax,n>5?20:44,ax,4,m[2],2);s.ell(ax+1,4,2.4,2.4,ramp('#c03028','#ff7058'));return s.out(OUT).cv()}
-
-// ---- 화면 부품: 잠수정과 같은 쇠와 노란 철판 ----
-const ST=ramp('#12161d','#232a33','#39424d','#566270','#7f8d98','#b4c0c4'),YE=ramp('#5a3206','#96590c','#c98417','#eaa625','#ffc84a','#ffe59a'),GL=ramp('#06131f','#0a2234','#0f3247','#17485e'),TE=ramp('#0d4450','#1d7f88','#49c4c0','#b6fff0');
-const url=c=>`url(${c.toDataURL()})`;
-// 9조각으로 늘려 쓰는 판
-function plate(fr,bg,rivet=true,n=24){const s=new Spr(n,n),e=n-1;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.min(x,y,e-x,e-y),cut=Math.min(x+y,e-x+y,x+e-y,e-x+e-y);if(cut<3)continue;if(d===0||cut===3)s.px(x,y,OUT);else if(d<4){const lit=(x<y?x:y)===d&&(x+y<n);s.px(x,y,fr[d===1?(lit?5:2):d===2?(lit?4:2):(lit?2:1)])}else if(d===4)s.px(x,y,OUT);else s.px(x,y,bg[d===5&&y<6?Math.min(bg.length-1,2):1])}
-  if(rivet)for(const x of[3,n-4])for(const y of[3,n-4]){s.px(x,y,fr[5]);s.px(x+(x<9?1:-1),y,fr[1])}return s.cv()}
-function btn(fr,face,down){const n=20,e=n-1,s=new Spr(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const cut=Math.min(x+y,e-x+y,x+e-y,e-x+e-y);if(cut<2)continue;const d=Math.min(x,y,e-x,e-y);if(d===0||cut===2)s.px(x,y,OUT);else if(y===1)s.px(x,y,fr[down?1:5]);else if(!down&&y>e-4)s.px(x,y,fr[1]);else s.px(x,y,face)}return s.cv()}
-// 둥근 조작 버튼
-function knob(n,ring,face){const s=new Spr(n,n),c=(n-1)/2;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x-c,Y=y-c,d=Math.hypot(X,Y),l=.5-(X*.5+Y*.85)/n;if(d>c+.3)continue;if(d>c-.8)s.px(x,y,OUT);else if(d>c-3.6)s.sh(x,y,ring,l+.12);else if(d>c-4.6)s.px(x,y,OUT);else s.sh(x,y,face,.35+l*.5-(d/c)*.25)}
-  for(let i=0;i<4;i++){const a=.785+i*1.571;s.px(c+Math.cos(a)*(c-2)+.5,c+Math.sin(a)*(c-2)+.5,ring[0])}return s.cv()}
-// 아이콘 16x16. 글자마다 색이 정해져 있다
-const IP={'.':null,k:'#0b1626',w:'#f4f8ef',g:'#9fb0b8',d:'#4c5a68',y:'#ffc84a',o:'#d98a1c',t:'#5fe0d6',b:'#2b93b5',r:'#ff8064',p:'#b98cf0'};
-const IC={
-cam:['................','................','.....wwww.......','....wggggw......','.wwwwwwwwwwwwww.','.wggggggggggyyw.','.wgggkkkkgggyyw.','.wggkttttkggggw.','.wgkttwwttkgggw.','.wgkttwtttkgggw.','.wgkttttttkgggw.','.wggkttttkggggw.','.wgggkkkkgggggw.','.wwwwwwwwwwwwww.','................','................'],
-gun:['................','.............www','...........wwwww','............gww.','...........gg.w.','..........gg....','.........gg.....','..yy....gg......','..yyy..gg.......','...yyygg........','....ygyy........','...ddooyy.......','..ddd.ooyy......','.ddd...oo.......','.dd.............','................'],
-claw:['.......ww.......','.......gg.......','......wggw......','.....wggggw.....','....wgg..ggw....','...wgg....ggw...','..wgg......ggw..','..wg........gw..','..wg........gw..','..wgg......ggw..','...wgg.yy.ggw...','....wgyyyygw....','......yooy......','.......oo.......','................','................'],
-sonar:['................','.....tttttt.....','...tt......tt...','..t...tttt...t..','..t..t....t..t..','.t..t......t..t.','.t..t..ww..t..t.','.t....wwww....t.','.......ww.......','......gwwg......','......gggg......','.....gggggg.....','....dddddddd....','................','................','................'],
-lamp:['................','................','.........y......','..www......yy...','..wgww...y......','.wwggww....yyy..','wgwggyw.yy......','wgwggyyw..yyyyy.','wgwggyyw..yyyyy.','wgwggyw.yy......','.wwggww....yyy..','..wgww...y......','..www......yy...','.........y......','................','................'],
-boost:['................','................','..yy...yy...yy..','...yy...yy...yy.','....yy...yy...yy','.....yy...yy...y','......yy...yy...','.......yy...yy..','.......yy...yy..','......oo...oo...','.....oo...oo...o','....oo...oo...oo','...oo...oo...oo.','..oo...oo...oo..','................','................'],
-oxy:['......wwww......','.......gg.......','.....wwwwww.....','....wbttttbw....','....btwtttbb....','....btwtttbb....','....btwtttbb....','....btttttbb....','....yyyyyyyy....','....btwtttbb....','....btwtttbb....','....btttttbb....','....btttttbb....','....wbttttbw....','.....bbbbbb.....','................'],
-pow:['................','.........yy.....','........yyy.....','.......yyy......','......yyy.......','.....yyyy.......','....yyyyyyyy....','...yyyyyyyy.....','.......yyyo.....','......yyyo......','......yyo.......','.....yyo........','.....yo.........','....yo..........','................','................'],
-hull:['................','.wwwwww..wwwwww.','.wrrrrrwwrrrrrw.','.wrwrrrrrrrrrrw.','.wrwrrrrrrrrrrw.','.wrwrrrrrrrrrrw.','.wrrrrrrrrrrrrw.','.wrrrrrrrrrrrrw.','.wrrrrrrrrrrrrw.','..wrrrrrrrrrrw..','..wrrrrrrrrrrw..','...wrrrrrrrrw...','....wrrrrrrw....','.....wwrrww.....','.......ww.......','................'],
-bag:['................','................','..wwwwwwwwwwww..','.wooooooooooooo.','.woooooyyoooooo.','.wwwwwwyywwwwww.','.oooooykkyooooo.','.oyyyooyyooyyyo.','.oyyyooooooyyyo.','.oooooooooooooo.','.oyyyooooooyyyo.','.oyyyooooooyyyo.','.oooooooooooooo.','.kkkkkkkkkkkkkk.','................','................'],
-eng:['................','......ddd.......','.....dwwgd......','.....dwggd......','.....dwggd......','......dgd.......','.ddd...yy..ddd..','dwwgd.yyyydwwgd.','dwgggdyooydgggd.','.dggd.yooy.dggd.','..dd...yy...dd..','......dgd.......','.....dwggd......','.....dwggd......','.....dgggd......','......ddd.......'],
-coin:['................','.....yyyyyy.....','...yywwyyyyoo...','..yywyyyyyyyoo..','..ywyyyooyyyyo..','.yyyyyooooyyyoo.','.yyyyyooyyyyyoo.','.yyyyyyooyyyyoo.','.yyyyyyyooyyyoo.','.yyyyyooooyyyoo.','..yyyyyooyyyoo..','..yyyyyyyyyyoo..','...ooyyyyyooo...','.....oooooo.....','................','................'],
-book:['................','.wwwwww.wwwwwww.','.wbbbbbwwbbbbbw.','.wbttbbwwbtttbw.','.wbttbbwwbbbbbw.','.wbbbbbwwbtttbw.','.wbtttbwwbbbbbw.','.wbbbbbwwbttbbw.','.wbtttbwwbttbbw.','.wbbbbbwwbbbbbw.','.wbttbbwwbtttbw.','.wbbbbbwwbbbbbw.','.wwwwwwwwwwwwww.','.......ww.......','................','................'],
-pause:['................','................','....www..www....','....wgg..wgg....','....wgg..wgg....','....wgg..wgg....','....wgg..wgg....','....wgg..wgg....','....wgg..wgg....','....wgg..wgg....','....wgg..wgg....','....wgg..wgg....','....ggg..ggg....','................','................','................']};
-const icon=n=>{const s=new Spr(18,18);IC[n].forEach((r,y)=>[...r].forEach((c,x)=>IP[c]&&s.px(x+1,y+1,hex(IP[c]))));return s.out(OUT).cv()};
-function dressUI(){const r=document.documentElement.style,v=(k,c)=>r.setProperty('--'+k,url(c));
-  v('plate',plate(ST,GL));v('plateY',plate(YE,GL));v('slot',plate(ramp('#0a0f16','#141a22','#1d2630','#2b3642','#3d4a56','#4f5e6a'),GL,false));
-  v('bY',btn(YE,YE[4]));v('bYd',btn(YE,YE[3],1));v('bS',btn(ST,ST[2]));v('bSd',btn(ST,ST[1],1));
-  v('kn',knob(34,ST,GL));v('knOn',knob(34,ST,TE));v('knHot',knob(34,YE,ramp('#8a4d08','#c98417','#eaa625','#ffd263')));v('knBig',knob(42,ST,GL));v('knBigHot',knob(42,YE,ramp('#8a4d08','#c98417','#eaa625','#ffd263')));v('ball',knob(24,YE,YE));
-  for(const k in IC)v('i-'+k,icon(k))}

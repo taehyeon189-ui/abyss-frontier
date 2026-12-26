@@ -25,7 +25,8 @@
 - `game.js` 조작, 생물 행동, 조명, 기지. 강화 수치는 맨 위 `UP`, 생물 정보는 `SP`
 - `world.js` 지형 생성
 - `art.js` 코드로 그린 그림과 UI 부품
+- `ui.js` 화면 아이콘(벡터)
 - `sound.js` 음악과 효과음
 - `subs.png` 잠수정 3종, `reef.png` 산호·해초·바위, `light.png` 얕은 바다 배경
 
-글꼴은 Galmuri11이며 SIL Open Font License를 따른다(`OFL.txt`).
+글꼴은 Pretendard이며 SIL Open Font License를 따른다(`OFL.txt`).

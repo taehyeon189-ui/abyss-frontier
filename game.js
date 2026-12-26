@@ -1,6 +1,6 @@
 'use strict';
-const $=i=>document.getElementById(i),cv=$('c'),ctx=cv.getContext('2d'),rnd=Math.random,TAU=6.2832,cl=(v,a,b)=>v<a?a:v>b?b:v;
-let W=640,H=360,CSSW=0,CSSH=0,rot=false,K=1;
+const $=i=>document.getElementById(i),cv=$('c'),ctx=cv.getContext('2d'),uv=$('u'),u=uv.getContext('2d'),rnd=Math.random,TAU=6.2832,cl=(v,a,b)=>v<a?a:v>b?b:v;
+let W=640,H=360,CSSW=0,CSSH=0,rot=false,K=1,UD=1;
 // 숫자 조정은 여기서
 const UP={
   oxy:{n:'산소 탱크',v:[85,120,165,225],u:'초',c:[90,240,520]},
@@ -35,7 +35,7 @@ let st='load',t=0,cam={x:0,y:0},sub,cr=[],loot=[],air=[],parts=[],snow=[],spears
 const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=s});
 
 function fit(){const w=innerWidth,h=innerHeight;rot=h>w;CSSW=rot?h:w;CSSH=rot?w:h;const a=$('app');a.style.width=CSSW+'px';a.style.height=CSSH+'px';a.style.transform=rot?`translate(${w}px,0) rotate(90deg)`:'';
-  const dpr=Math.min(devicePixelRatio||1,3),s=Math.max(1,Math.round(CSSH*dpr/360));K=s/dpr;W=Math.ceil(CSSW/K);H=Math.ceil(CSSH/K);cv.width=W;cv.height=H;cv.style.width=W*K+'px';cv.style.height=H*K+'px';for(const c of[fg,lm,cc,c3]){c.width=W;c.height=H}snow=Array.from({length:90},()=>({x:rnd()*W,y:rnd()*H,z:.4+rnd()*1.1}))}
+  const dpr=Math.min(devicePixelRatio||1,3),s=Math.max(1,Math.round(CSSH*dpr/360));K=s/dpr;W=Math.ceil(CSSW/K);H=Math.ceil(CSSH/K);cv.width=W;cv.height=H;cv.style.width=W*K+'px';cv.style.height=H*K+'px';UD=Math.min(dpr,2.5);uv.width=Math.ceil(CSSW*UD);uv.height=Math.ceil(CSSH*UD);for(const c of[fg,lm,cc,c3]){c.width=W;c.height=H}snow=Array.from({length:90},()=>({x:rnd()*W,y:rnd()*H,z:.4+rnd()*1.1}))}
 const fg=mk(1,1),f=fg.getContext('2d'),lm=mk(1,1),l=lm.getContext('2d'),cc=mk(1,1),g2=cc.getContext('2d'),c3=mk(1,1),g3=c3.getContext('2d');
 const loc=e=>rot?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY};
 
@@ -193,28 +193,33 @@ function draw(){const cx=Math.round(cam.x+(shake>0?(rnd()-.5)*shake:0)),cy=Math.
   if(st==='dive'){
     for(const p of spears){const v=Math.hypot(p.vx,p.vy),a=p.vx/v,b=p.vy/v,X=p.x-cx,Y=p.y-cy;for(let i=-15;i<=4;i++){ctx.fillStyle=i>1?'#f4f8ef':i>-3?'#b4c0c4':i<-12?'#ffc84a':'#566270';const w=i>1?1:2;ctx.fillRect(X+a*i|0,Y+b*i|0,w,w);if(i===0||i===-1||i===-14||i===-13){ctx.fillRect(X+a*i-b*2|0,Y+b*i+a*2|0,1,1);ctx.fillRect(X+a*i+b*2|0,Y+b*i-a*2|0,1,1)}}ctx.fillStyle='#c9f1f7';for(let i=20;i<46;i+=9)ctx.fillRect(X-a*i+(rnd()-.5)*3|0,Y-b*i+(rnd()-.5)*3|0,1,1)}
     for(const o of drops){const X=o.x-cx|0,Y=o.y-cy+Math.sin(t*5+o.x)*1.5|0;ctx.drawImage(MEAT[SP[o.k].g],X-8,Y-7)}
-    if(ping>0){const r=(5-ping)*260;if(r<640){ctx.strokeStyle='#7ff0e0';ctx.globalAlpha=cl(1-r/640,0,1);for(const o of[0,9]){ctx.beginPath();ctx.arc(sub.px-cx,sub.py-cy,Math.max(1,r-o),0,TAU);ctx.stroke()}}ctx.globalAlpha=1;
-      for(const o of loot){const D=Math.hypot(o.x-sub.px,o.y-sub.py);if(D>r||(D>620&&o.k!=='core'&&!o.sig)||D>1500)continue;const x=cl(o.x-cx,16,W-16),y=cl(o.y-cy,16,H-16),big=o.k==='core'||o.sig,q=5+((t*5|0)%3);ctx.strokeStyle=ctx.fillStyle=big?'#c9a8ff':'#7ff0e0';ctx.strokeRect((x|0)-q+.5,(y|0)-q+.5,q*2,q*2);ctx.fillRect((x|0)-1,(y|0)-1,3,3)}}
     for(const o of loot)if(o.k!=='core'&&vis(o.x-10,o.y-10,20,20)){const q=(t*1.1+o.ph)%3;if(q<.4){const x=o.x-cx+4|0,y=o.y-cy-6|0,r=q<.13||q>.27?1:3;ctx.fillStyle='#fffbe0';ctx.fillRect(x-r,y,r*2+1,1);ctx.fillRect(x,y-r,1,r*2+1)}}
-    const br=(x,y,a,b,c)=>{x|=0;y|=0;ctx.fillStyle=c;for(const[i,j]of[[-1,-1],[1,-1],[-1,1],[1,1]]){ctx.fillRect(i<0?x-a:x+a-6,j<0?y-b:y+b,7,1);ctx.fillRect(i<0?x-a:x+a,j<0?y-b:y+b-5,1,6)}};
-    const bar=(x,y,w,v)=>{x|=0;y|=0;ctx.fillStyle='#0b1626';ctx.fillRect(x-w/2-1,y-1,w+2,5);ctx.fillStyle='#5a1f22';ctx.fillRect(x-w/2,y,w,3);ctx.fillStyle='#ff8064';ctx.fillRect(x-w/2,y,Math.max(1,w*cl(v,0,1)|0),3)};
-    for(const c of cr)if(c.hp<c.s.hp&&vis(c.x-40,c.y-40,80,80)){const i=F[c.k][0];bar(c.x-cx,c.y-cy-i.height/2-9,cl(i.width*.7,20,46)|0,c.hp/c.s.hp)}
-    if(whale&&whale.hp>0&&whale.hp<SP.whale.hp){const q=whaleC();bar(q.x-cx,whale.y-8,sv.calm?70:150,whale.hp/SP.whale.hp)}
-    if(tgt){if(tgt.wh)br(whale.sx+(sv.calm?66:165),whale.y+(sv.calm?26:60),sv.calm?64:150,sv.calm?28:54,'#ffc84a');else{const i=F[tgt.k][0];br(tgt.c.x-cx,tgt.c.y-cy,i.width/2+5|0,i.height/2+4|0,tgt.c.mad>0&&tgt.c.s.atk?'#ff8064':'#ffc84a')}}
-    ctx.font='700 12px G,sans-serif';ctx.textAlign='center';for(const p of pops){const X=p.x-cx|0,Y=p.y-cy|0;ctx.globalAlpha=cl(p.l*2,0,1);ctx.fillStyle='#0b1626';for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])ctx.fillText(p.s,X+a,Y+b);ctx.fillStyle=p.c;ctx.fillText(p.s,X,Y)}ctx.globalAlpha=1;
-    if(near)br(near.x-cx,near.y-cy,near.k==='core'?26:16,near.k==='core'?26:15,'#8df5d8')}
-}
+  }
+  overlay(cx,cy)}
+// 조준, 체력, 숫자, 소나는 도트 화면 위에 기기 해상도로 매끈하게 그린다. 좌표 단위는 CSS 픽셀
+function overlay(cx,cy){u.setTransform(UD,0,0,UD,0,0);u.clearRect(0,0,CSSW,CSSH);if(st!=='dive')return;u.lineCap='round';u.lineJoin='round';
+  const X=x=>(x-cx)*K,Y=y=>(y-cy)*K,ring=(x,y,r,c,w,a)=>{u.globalAlpha=a;u.strokeStyle=c;u.lineWidth=w;u.beginPath();u.arc(x,y,r,0,TAU);u.stroke();u.globalAlpha=1};
+  if(ping>0){const r=(5-ping)*260;if(r<640){const a=cl(1-r/640,0,1);ring(X(sub.px),Y(sub.py),r*K,'#7ff0e0',2.5,a);ring(X(sub.px),Y(sub.py),Math.max(1,r-14)*K,'#7ff0e0',1.2,a*.5)}
+    for(const o of loot){const D=Math.hypot(o.x-sub.px,o.y-sub.py);if(D>r||(D>620&&o.k!=='core'&&!o.sig)||D>1500)continue;const x=cl(X(o.x),22,CSSW-22),y=cl(Y(o.y),22,CSSH-22),c=o.k==='core'||o.sig?'#c9a8ff':'#7ff0e0',q=t*1.4%1,a=cl(ping,0,1);ring(x,y,6+q*10,c,2,(1-q)*a);u.globalAlpha=a;u.fillStyle=c;u.beginPath();u.arc(x,y,3.5,0,TAU);u.fill();u.globalAlpha=1}}
+  const aim=(x,y,a,b,c)=>{const q=8;for(const[w,k]of[[4.5,'#0818278c'],[2,c]]){u.strokeStyle=k;u.lineWidth=w;u.beginPath();for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const px=x+i*a,py=y+j*b;u.moveTo(px-i*q*1.5,py);u.lineTo(px-i*q*.6,py);u.quadraticCurveTo(px,py,px,py-j*q*.6);u.lineTo(px,py-j*q*1.5)}u.stroke()}};
+  const pill=(x,y,w,h)=>{u.beginPath();u.arc(x+h/2,y+h/2,h/2,1.5708,4.7124);u.arc(x+Math.max(h,w)-h/2,y+h/2,h/2,-1.5708,1.5708);u.fill()};
+  const bar=(x,y,w,v)=>{u.fillStyle='#081827d9';pill(x-w/2-2,y-2,w+4,9);u.fillStyle='#ff7a5c';if(v>0)pill(x-w/2,y,w*cl(v,0,1),5)};
+  for(const c of cr)if(c.hp<c.s.hp&&vis(c.x-40,c.y-40,80,80)){const i=F[c.k][0];bar(X(c.x),Y(c.y-i.height/2)-13,cl(i.width*.8,28,56),c.hp/c.s.hp)}
+  const wq=whale&&whale.hp>0?whaleC():null;if(wq&&whale.hp<SP.whale.hp)bar(X(wq.x),whale.y*K-10,sv.calm?80:170,whale.hp/SP.whale.hp);
+  if(tgt){if(tgt.wh){if(wq)aim(X(wq.x),Y(wq.y),(sv.calm?64:150)*K,(sv.calm?28:54)*K,'#ffc84a')}else{const i=F[tgt.k][0];aim(X(tgt.c.x),Y(tgt.c.y),(i.width/2+5)*K,(i.height/2+4)*K,tgt.c.mad>0&&tgt.c.s.atk?'#ff7a5c':'#ffc84a')}}
+  if(near){const n=near.k==='core'?26:15;aim(X(near.x),Y(near.y),n*K,n*K,'#8df5d8')}
+  u.font='800 15px P,sans-serif';u.textAlign='center';u.lineWidth=4;for(const p of pops){u.globalAlpha=cl(p.l*2,0,1);u.strokeStyle='#081827';u.strokeText(p.s,X(p.x),Y(p.y));u.fillStyle=p.c;u.fillText(p.s,X(p.x),Y(p.y))}u.globalAlpha=1}
 
 const show=()=>{$('hud').hidden=!(st==='dive');$('title').hidden=!(st==='title'||st==='load');$('base').hidden=st!=='base';$('pz').hidden=st!=='pause';$('end').hidden=st!=='end';if(st==='base')drawBase();if(st!=='dive'){inp.x=inp.y=0;inp.b=inp.fire=false;sid=null;$('stick').hidden=true;Snd.tick(0,-1,false)}
   $('snd').textContent='소리: '+(sv.snd?'켜짐':'꺼짐');$('calm').textContent='거대 생물: '+(sv.calm?'작고 멀게':'원래 크기')};
 let tab='ups';function drawBase(){$('cash').textContent=sv.money.toLocaleString();$('sn').textContent=`잠수정 ${tier()+1}호`;$('info').textContent=`최고 ${sv.best|0}m`;const nx=lvs()<5?5:lvs()<11?11:0;$('nx').textContent=nx?`다음 잠수정까지 강화 ${nx-lvs()}번`:'최종 잠수정';$('nb').style.width=(nx===5?lvs()/5:nx?(lvs()-5)/6:1)*100+'%';
   $('ups').hidden=tab!=='ups';$('dex').hidden=tab!=='dex';$('t1').classList.toggle('sel',tab==='ups');$('t2').classList.toggle('sel',tab==='dex');
   const u=$('ups'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};u.textContent='';
-  for(const k in UP){const q=UP[k],n=sv.lv[k],d=el('div','up'),ic=el('i','ic');ic.style.backgroundImage=`var(--i-${k==='lamp'?'lamp':k})`;const pip=el('span','pip');for(let i=0;i<4;i++)pip.append(el('s',i<=n?'f':''));
+  for(const k in UP){const q=UP[k],n=sv.lv[k],d=el('div','up'),ic=el('i','ic');ic.innerHTML=icon(k);const pip=el('span','pip');for(let i=0;i<4;i++)pip.append(el('s',i<=n?'f':''));
     const b=el('button',n>=3?'s':'',n<3?q.c[n].toLocaleString():'완료');b.id='up-'+k;b.disabled=n>=3||sv.money<q.c[n];
     b.onclick=()=>{if(sv.money<q.c[n])return;const o=tier();sv.money-=q.c[n];sv.lv[k]++;save();Snd.buy();$('res').textContent=tier()>o?`새 잠수정 ${tier()+1}호를 인도받았습니다.`:`${q.n} 강화 완료`;drawBase()};
     d.append(ic,el('b','',q.n),pip,el('small','',n<3?`${q.v[n]} → ${q.v[n+1]}${q.u}`:`${q.v[n]}${q.u}`),b);u.append(d)}
-  const D=$('dex');D.textContent='';$('t2').textContent=`도감 ${Object.keys(sv.dex).length}/10`;for(const k in SP){const d=document.createElement('div');d.className='dx';const c=thumb(k,72,44);if(!sv.dex[k]){const g=c.getContext('2d');g.fillStyle='#0c2236';g.fillRect(0,0,72,44);g.fillStyle='#4a7388';g.font='20px G,sans-serif';g.textAlign='center';g.fillText('?',36,30)}d.append(c,sv.dex[k]?SP[k].n:`${SP[k].d[0]}m 아래`);const e=document.createElement('em');e.textContent=sv.dex[k]?`${sv.kill[k]||0}마리`:GR[SP[k].g];d.append(e);D.append(d)}}
+  const D=$('dex');D.textContent='';$('t2').textContent=`도감 ${Object.keys(sv.dex).length}/10`;for(const k in SP){const d=document.createElement('div');d.className='dx';const c=thumb(k,72,44);const ph=document.createElement('div');ph.className='q';ph.textContent='?';d.append(sv.dex[k]?c:ph,sv.dex[k]?SP[k].n:`${SP[k].d[0]}m 아래`);const e=document.createElement('em');e.textContent=sv.dex[k]?`${sv.kill[k]||0}마리`:GR[SP[k].g];d.append(e);D.append(d)}}
 
 let last=0;function step(dt){t+=dt;shake=Math.max(0,shake-dt*12);if(msgT>0&&(msgT-=dt)<=0)$('msg').style.opacity=0;if(cardT>0&&(cardT-=dt)<=0)$('card').hidden=true;
   if(st==='dive')tickDive(dt);else if(st==='title'||st==='base'){const x=shaft(SEA+40),B=st==='base';sub.T=SUB[tier()];if(B){cam.x=x-W*.2;cam.y=SEA-86;sub.x=x+4;sub.y=SEA+sub.T.cy+24;sub.f=1;sub.a=.18+Math.sin(t*.7)*.1}else{cam.x=x-W*.52+Math.sin(t*.12)*26;cam.y=SEA+20;sub.x=x+W*.1+Math.sin(t*.3)*16;sub.y=SEA+H*.5+Math.sin(t*.8)*5;sub.f=1;sub.a=.3+Math.sin(t*.5)*.2}sub.lamp=true;sub.p=99;sub.vx=30;moveCr(dt,sub,false);Snd.tick(20,-1,false)}}
