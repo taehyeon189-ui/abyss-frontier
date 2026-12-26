@@ -35,3 +35,4 @@
 ## 작업 기록
 
 - 2026-12-26 Claude: 1단계 완성, 그래픽과 UI 개편
+- 2026-12-26 ChatGPT: 미술 원본/보류 시안, CLAUDE.md, docs/NEXT_TASK.md·ART_GUIDE.md·PROGRESS.md 추가 (기존 소스와 규칙 유지)
