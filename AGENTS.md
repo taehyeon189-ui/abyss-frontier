@@ -39,3 +39,4 @@
 - 2026-12-27 ChatGPT: 생물 10종 v3 시안, 희귀 생물 디자인, 480m 화면 콘셉트 및 docs/ART_UPDATE_2026-12-27.md 추가 (게임 구현 미변경)
 - 2026-12-27 ChatGPT: 추가 물고기 12종 원본 시트와 docs/FISH_COLLECTION_2026-12-27.md 추가 (종 등록·게임 구현 미변경)
 - 2026-12-27 ChatGPT: 강렬한 실루엣의 해양 생물 6종 고급 시안과 docs/MARINE_FAUNA_HERO_2026-12-27.md 추가 (게임 구현 미변경)
+- 2026-12-27 ChatGPT: 사용자 요청에 따라 docs/PLAY_DIRECTION_2026-12-27.md에 독자적 심해 탐사와 전투 재미 개선 우선순위, Claude 담당 범위를 기록 (소스 미변경)

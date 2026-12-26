@@ -1,5 +1,7 @@
 # Claude — ABYSS FRONTIER 협업
 
+**최신 사용자 요청(2026-12-27): 먼저 `docs/PLAY_DIRECTION_2026-12-27.md`를 읽고 P0 플레이 재미 개선을 진행한다. 촬영은 사용자가 이미 제거했으므로 복구하거나 다시 구현하지 않는다. 실제 최신 코드에서 생물 행동·공격 패턴·회피·피해·밸런스를 담당하고, ChatGPT와 그래픽 작업을 분리한다. 이 최신 방향은 이전 문서의 촬영 관련 요구보다 우선한다.**
+
 기존 HTML/Canvas/JavaScript 프로토타입을 유지한다. 현재 main에는 Claude가 만든 1단계(약 600m, 생물 10종, 잠수정 강화, 연구기지) 소스가 있으므로 새 프로젝트를 만들거나 기존 소스를 덮어쓰지 않는다.
 
 먼저 `AGENTS.md`, `docs/NEXT_TASK.md`, `docs/ART_GUIDE.md`, `docs/PROGRESS.md`를 읽는다. `art/`는 ChatGPT의 그래픽 원본 및 검토 자료다. `art/rejected_drafts/`는 출시용 리소스가 아니다.
