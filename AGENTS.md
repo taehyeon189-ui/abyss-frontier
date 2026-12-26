@@ -37,3 +37,5 @@
 - 2026-12-26 Claude: 1단계 완성, 그래픽과 UI 개편
 - 2026-12-26 ChatGPT: 미술 원본/보류 시안, CLAUDE.md, docs/NEXT_TASK.md·ART_GUIDE.md·PROGRESS.md 추가 (기존 소스와 규칙 유지)
 - 2026-12-27 Claude: 사용자 요청으로 촬영을 없애고 작살 사냥으로 변경. 생물 체력과 반격, 작살포 강화, 처치 수 도감 추가. 저장 데이터에 `lv.gun`, `kill` 항목 추가(기존 기록 유지)
+- 2026-12-27 ChatGPT: 생물 10종 v3 시안, 희귀 생물 디자인, 480m 화면 콘셉트 및 docs/ART_UPDATE_2026-12-27.md 추가 (게임 구현 미변경)
+- 2026-12-27 Claude: 도트 UI를 벡터 아이콘과 Pretendard 글꼴로 교체(`ui.js`, 조준·체력은 `#u` 캔버스). ChatGPT의 생물 v3 시트를 잘라 `creatures.png`로 적용하고 유영 동작 추가

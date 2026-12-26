@@ -26,52 +26,22 @@ const flip=c=>{const f=mk(c.width,c.height),g=f.getContext('2d');g.translate(c.w
 const OUT=hex('#0b1626'),WHT=hex('#f4f8ef'),BLK=hex('#0a0f1a');
 const eye=(s,x,y,b)=>{s.px(x,y,BLK);s.px(x+1,y,BLK);s.px(x,y+1,BLK);s.px(x+1,y+1,BLK);s.px(x,y,WHT);if(b){s.px(x-1,y,WHT);s.px(x-1,y+1,WHT)}};
 
-function fishes(){
-  const F={};
-  { const s=new Spr(30,24),y=ramp('#8a5a12','#c98a1c','#f0b92e','#ffd955','#fff0a0'),k=ramp('#141d33','#22304e','#384a6c');
-    s.poly([[1,5],[9,11],[9,14],[1,20],[4,12]],y);s.poly([[11,5],[17,1],[24,6]],y);s.poly([[12,18],[16,22],[20,18]],y);
-    s.ell(17,12,10.5,7.6,y,{pat:(u)=>(u>-.62&&u<-.34)||(u>.02&&u<.3)||(u>.62&&u<.74)?k:null});eye(s,23,10);s.line(26,14,27,14,OUT);s.poly([[14,13],[18,13],[13,17]],y,{f:()=>.95});F.stripe=s.out(OUT).sway(6,2.2) }
-  { const s=new Spr(24,11),r=ramp('#2f4f6c','#5f8aa4','#9cc3cf','#d9eeee','#ffffff'),b=ramp('#1c4468','#2c6c92','#45a0b8');
-    s.poly([[1,1],[7,5],[1,9],[3,5]],b);s.ell(13,5,8.6,3.4,r,{pat:(u,v)=>v<-.25?b:null});eye(s,18,4);s.px(15,6,r[1]);F.sardine=s.out(OUT).sway(6,1.6,.2) }
-  { const sh=ramp('#26401f','#3f6a2c','#67923a','#9ab84f','#d3d878'),sk=ramp('#2a5a50','#478970','#7fb98a','#c3dfa5');F.turtle=[];
-    for(let i=0;i<8;i++){const a=Math.sin(i/8*6.283),s=new Spr(58,42);
-      s.poly([[34,22],[41,23],[30+a*3,32+a*9],[25+a*3,31+a*9]],sk);s.poly([[13,22],[18,24],[9,29+a*3],[6,27+a*3]],sk);
-      s.ell(48,17,6.5,5,sk);s.poly([[38,17],[46,14],[46,21],[38,24]],sk);
-      s.ell(26,18,18,11.5,sh,{pat:(u,v)=>{const g=Math.abs(((u*3+(v>.0?.5:0))%1+1)%1-.5);return v>.62?sk:(g>.44||Math.abs(v)<.06||Math.abs(v-.62)<.07)?ramp('#1c3218','#2b4a20','#44672a'):null}});
-      eye(s,50,15);s.line(53,20,49,20,OUT);F.turtle.push(s.out(OUT).cv())} }
-  { const r=ramp('#1f2f52','#30497a','#4a6fa3','#7a9fc6','#b9d3e2'),b=ramp('#8fa9bd','#c9dae0','#f3f8f4');F.ray=[];
-    for(let i=0;i<8;i++){const a=Math.sin(i/8*6.283),s=new Spr(72,48);s.line(0,25+a*2,24,24,r[1],2);
-      s.poly([[24,25],[52,24],[36,30-a*13],[26,29-a*10]],b,{f:()=>.35});s.poly([[20,24],[34,20],[56,20],[62,24],[56,28],[34,29]],r);
-      s.poly([[26,23],[52,21],[36,16+a*15],[27,19+a*11]],r,{f:(x,y)=>.85-Math.abs(y-22)*.03});for(const[x,y]of[[34,22],[39,24],[44,22],[31,25]])s.px(x,y,r[4]);eye(s,56,21);F.ray.push(s.out(OUT).cv())} }
-  { const r=ramp('#1b5b86','#2b93b5','#54cfd6','#a5f4e6','#f0fff4');F.jelly=[];
-    for(let i=0;i<8;i++){const a=Math.sin(i/8*6.283),s=new Spr(34,54),w=12+a*2.2,h=10-a*1.4;
-      for(let t=0;t<7;t++){const x0=7+t*3.3;for(let y=0;y<34-Math.abs(t-3)*5;y++){const x=x0+Math.sin(y*.24+i/8*6.283+t)*(1+y*.07);s.px(x,16+y,r[t%2?2:3],225-y*5);if(t%3==0&&y<20)s.px(x+1,16+y,r[1],180)}}
-      for(let y=0;y<=h;y++)for(let x=-w;x<=w;x++)if((x/w)**2+((y-h)/h)**2<=1){s.sh(17+x|0,5+y|0,r,.35+.6*(1-y/h)-(Math.abs((x+20)%6-3)<.6?.2:0)-.15*x/w,235)}
-      for(let x=-w;x<=w;x+=4)s.px(17+x,6+h,r[4]);F.jelly.push(s.cv())} }
-  { const r=ramp('#1a1420','#33222f','#573a3d','#82584a','#ad8058'),t=ramp('#c8c49a','#fbf6cf');F.angler=[];
-    for(let i=0;i<8;i++){const a=Math.sin(i/8*6.283),s=new Spr(58,46);s.poly([[2,18+a*2],[12,24],[12,30],[2,38+a*2],[6,28]],r);s.poly([[16,16],[22,8],[34,14]],r);s.poly([[18,37],[24,44],[31,38]],r);
-      s.ell(29,27,18,13.5,r);s.poly([[34,27],[47,24],[49,33],[36,36]],ramp('#190811','#2a0d18'));for(let k=0;k<5;k++){s.line(37+k*2.6,27-k*.5,37.5+k*2.6,30-k*.4,t[1]);s.line(37+k*2.6,35-k*.4,37+k*2.6,32-k*.2,t[0])}
-      s.ell(37,20,3.4,3.4,ramp('#6f8f7a','#c9e6b7','#f4ffe0'));s.px(38,20,BLK);s.px(39,20,BLK);s.px(38,21,BLK);
-      const lx=50+a,ly=9+a*1.4;s.line(30,14,37,5,r[3]);s.line(37,5,46,4,r[3]);s.line(46,4,lx,ly,r[3]);s.out(OUT);s.ell(lx,ly,2.8,2.8,ramp('#7fe6b8','#d8ffd6','#ffffff'));F.angler.push(s.cv())} }
-  { const r=ramp('#5d2f63','#9b4b86','#da7ba6','#f7b7c4','#fff0ea');F.squid=[];
-    for(let i=0;i<8;i++){const a=Math.sin(i/8*6.283),s=new Spr(62,24);for(let k=0;k<6;k++)for(let x=0;x<20+(k%3)*4;x++)s.px(26-x,9+k*1.3+Math.sin(x*.28+i/8*6.283+k)*(x*.1),r[k%2?2:3]);
-      s.poly([[44,12],[52,3-a],[59,12],[52,21+a]],r);s.ell(42,12,16,6-a*.5,r,{a:225,pat:(u,v)=>Math.abs((u*7%1+1)%1-.5)<.09&&Math.abs(v)<.6?ramp('#fff3b8','#ffe07a'):null});s.ell(26,12,5,5,r);eye(s,27,11,1);F.squid.push(s.out(hex('#2a1536')).cv())} }
-  { const r=ramp('#6b2c3f','#b0504a','#e98d52','#ffc877','#fff1b5');F.seahorse=[];
-    for(let i=0;i<8;i++){const a=Math.sin(i/8*6.283),s=new Spr(26,44);for(let t=0;t<=1;t+=.02){const y=12+t*22,x=13-Math.sin(t*3.4)*4+(t>.7?(t-.7)*9:0);s.ell(x,y,4.6*(1-t*.72),3,r)}
-      for(let q=0;q<5;q+=.12)s.ell(14.5+Math.cos(q)*(3.4-q*.4),35+Math.sin(q)*(3.4-q*.4),1.1,1.1,r);
-      s.ell(13,9,4.6,4.4,r);s.poly([[16,8],[23,10],[23,12],[16,12]],r);s.poly([[9,5],[11,1],[13,5],[15,2],[16,6]],r);s.poly([[9,16],[3,15+a*2],[3,21+a*2],[9,22]],r,{f:()=>.9});for(let y=16;y<32;y+=3)s.px(12,y,r[1]);eye(s,15,8);F.seahorse.push(s.out(OUT).cv())} }
-  { const r=ramp('#0f3550','#1a6a86','#2fb6b4','#8ff5d0','#f2ffe2');F.eel=[];
-    for(let i=0;i<10;i++){const s=new Spr(92,30);for(let x=2;x<88;x++){const y=15+Math.sin(x*.105-i/10*6.283)*(9-x*.075),w=x>76?3.6-(x-80)**2*.03:1.2+x*.032;for(let j=-w-2;j<=w+1;j++){const f=j<-w;s.sh(x,Math.round(y+j),r,f?.95:.62-j/w*.35)}if(x%7==0&&x<76)s.ell(x,y,1.2,1.2,ramp('#f2ffe2','#ffffff'))}
-      const hy=Math.round(15+Math.sin(82*.105-i/10*6.283)*2.8);eye(s,82,hy-2);F.eel.push(s.out(hex('#06202f')).cv())} }
-  // 등불고래: 멀리 지나가는 큰 생명체
-  { const s=new Spr(330,120),r=ramp('#0d2743','#143a5c','#1d5377','#2a7093','#43939f'),L=hex('#bff7e4');
-    for(let x=10;x<322;x++){const u=(x-10)/312,top=58-Math.sin(Math.min(1,u*1.12)**.8*3.0)*34*(u>.86?1-(u-.86)*1.7:1),bot=60+Math.sin(u**.9*3.05)*36*(u>.9?1-(u-.9)*2:1);
-      for(let y=top;y<=bot;y++){const v=(y-top)/(bot-top);let q=.72-v*.6;if(v>.62&&u>.45&&(Math.round(y+u*14)%5)<2)q-=.18;s.sh(x,Math.round(y),r,q)}}
-    s.poly([[2,28],[34,54],[34,64],[4,88],[18,58]],r);s.poly([[196,84],[222,84],[186,117],[172,116]],r);s.poly([[96,30],[118,16],[126,27]],r);
-    for(let i=0;i<26;i++){const x=34+i*10.5,u=(x-10)/312;s.ell(x,60-Math.sin(u*3)*9+(i%3)*2,i%4?1:1.9,i%4?1:1.9,[L,L])}for(let i=0;i<14;i++)s.px(60+i*17,72+(i%3)*4,L);
-    s.line(262,70,314,64,r[0],2);s.ell(272,56,3,2.4,ramp('#bff7e4','#ffffff'));s.px(273,56,BLK);s.px(272,56,BLK);F.whale=s.sway(10,9,.012) }
-  return F;
-}
+const FISH={"stripe": [0, 0, 34, 24], "sardine": [35, 0, 31, 11], "seahorse": [67, 0, 30, 49], "turtle": [98, 0, 68, 39], "ray": [167, 0, 82, 54], "jelly": [250, 0, 44, 61], "squid": [0, 62, 68, 27], "angler": [69, 62, 62, 40], "eel": [132, 62, 98, 24], "whale": [0, 103, 330, 110]};
+// creatures.png의 한 장짜리 그림을 움직여 유영 프레임을 만든다. 오른쪽을 본다
+function fishes(img){const F={},src=mk(img.width,img.height),sg=src.getContext('2d');sg.drawImage(img,0,0);
+  const cut=(k,n,px,py,fn)=>{const[x,y,w,h]=FISH[k],d=sg.getImageData(x,y,w,h).data,a=[];for(let i=0;i<n;i++){const s=new Spr(w+px*2,h+py*2),T=i/n*6.2832;
+      for(let Y=0;Y<s.h;Y++)for(let X=0;X<s.w;X++){const q=fn(X-px,Y-py,T,w,h),u=Math.round(q[0]),v=Math.round(q[1]);if(u<0||v<0||u>=w||v>=h)continue;const o=(v*w+u)*4;if(d[o+3])s.px(X,Y,[d[o],d[o+1],d[o+2]],d[o+3])}a.push(s.cv())}return a};
+  // 꼬리(왼쪽)로 갈수록 크게 흔들린다
+  const swim=(amp,k,p=1.6)=>(x,y,T,w)=>[x,y-Math.sin(T+x*k)*amp*Math.max(0,1-x/w)**p];
+  F.stripe=cut('stripe',8,0,3,swim(2.4,.16));F.sardine=cut('sardine',8,0,3,swim(2.2,.2));
+  F.seahorse=cut('seahorse',8,3,1,(x,y,T,w,h)=>[x-Math.sin(T+y*.12)*1.8*(y/h)**1.4,y]);
+  F.turtle=cut('turtle',10,0,6,(x,y,T,w,h)=>{const low=Math.max(0,y/h-.5)*2;return[x-Math.sin(T)*4*low,y-Math.cos(T)*3.4*low*(x>w*.35?1:.5)-Math.sin(T)*.8]});
+  F.ray=cut('ray',12,0,5,(x,y,T,w,h)=>{const c=h*.56,wing=x>w*.3&&x<w*.85?1:0,z=wing?.82+.2*Math.cos(T):1;return[x,c+(y-c)/z-(x<w*.3?Math.sin(T+x*.12)*1.6*(1-x/(w*.3)):0)]});
+  F.jelly=cut('jelly',10,5,3,(x,y,T,w,h)=>{const c=w/2,bell=y<h*.38,z=bell?1+.1*Math.sin(T)*(y/(h*.38)):1+.1*Math.sin(T-.6);return[c+(x-c)/z-(bell?0:Math.sin(T+y*.17)*2.2*((y/h-.38)/.62)),y-Math.sin(T)*1.5]});
+  F.squid=cut('squid',8,0,3,(x,y,T,w,h)=>{const c=h/2,ten=x<w*.38,z=ten?1:1-.08*Math.sin(T);return[x,c+(y-c)/z-(ten?Math.sin(T+x*.22)*2.4*(1-x/(w*.38)):0)]});
+  F.angler=cut('angler',8,0,3,swim(2.6,.1,2));F.eel=cut('eel',12,0,8,(x,y,T,w)=>[x,y-Math.sin(T+x*.085)*(1.2+5*Math.max(0,1-x/w))]);
+  F.whale=cut('whale',12,0,14,(x,y,T,w)=>[x,y-Math.sin(T+x*.012)*11*Math.max(0,1-x/w)**1.7]);
+  return F}
 function loots(){
   const L={},gold=ramp('#6e4312','#b67a1e','#f0b92e','#ffe07a','#fffbd0');
   { const s=new Spr(20,16),r=ramp('#5f4a6e','#a27f9c','#e0b9c0','#fbe9dc');s.poly([[2,9],[18,9],[15,14],[5,14]],r);s.poly([[1,8],[4,2],[10,0],[16,2],[19,8]],r,{f:(x)=>Math.abs((x%4)-2)<1?.85:.4});s.ell(10,9,3,3,ramp('#b9cdd8','#ffffff'));L.pearl=s.out(OUT).cv() }
