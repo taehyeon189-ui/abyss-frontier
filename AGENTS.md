@@ -38,3 +38,4 @@
 - 2026-12-26 ChatGPT: 미술 원본/보류 시안, CLAUDE.md, docs/NEXT_TASK.md·ART_GUIDE.md·PROGRESS.md 추가 (기존 소스와 규칙 유지)
 - 2026-12-27 ChatGPT: 생물 10종 v3 시안, 희귀 생물 디자인, 480m 화면 콘셉트 및 docs/ART_UPDATE_2026-12-27.md 추가 (게임 구현 미변경)
 - 2026-12-27 ChatGPT: 추가 물고기 12종 원본 시트와 docs/FISH_COLLECTION_2026-12-27.md 추가 (종 등록·게임 구현 미변경)
+- 2026-12-27 ChatGPT: 강렬한 실루엣의 해양 생물 6종 고급 시안과 docs/MARINE_FAUNA_HERO_2026-12-27.md 추가 (게임 구현 미변경)
